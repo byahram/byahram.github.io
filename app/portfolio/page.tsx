@@ -2,11 +2,10 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { PageRenderer } from "@/components/portfolio/pages/PageRenderer";
 import { portfolioPages } from "@/data/portfolio-pages";
-import { PortfolioViewer } from "./portfolio-viewer";
+import { DocumentViewer } from "@/components/document/document-viewer";
 import "@/styles/tokens.css";
 import "@/styles/portfolio.css";
 import "@/styles/projects.css";
-import "./viewer.css";
 
 export const metadata: Metadata = { title: "Portfolio" };
 
@@ -15,8 +14,8 @@ const noto = localFont({ src: "../fonts/noto-sans-kr.ttf", variable: "--font-not
 
 export default function PortfolioPage() {
   return (
-    <PortfolioViewer className={`${playfair.variable} ${noto.variable}`} total={portfolioPages.length}>
+    <DocumentViewer title="Portfolio" className={`${playfair.variable} ${noto.variable}`} total={portfolioPages.length}>
       {portfolioPages.map((definition) => <PageRenderer key={definition.id} definition={definition} />)}
-    </PortfolioViewer>
+    </DocumentViewer>
   );
 }

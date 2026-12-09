@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import localFont from "next/font/local";
+import { DocumentViewer } from "@/components/document/document-viewer";
+import { ResumeExperiencePage, ResumeQualificationsPage } from "./resume-document";
+import "./resume.css";
 
 export const metadata: Metadata = { title: "Resume" };
 
+const noto = localFont({ src: "../fonts/noto-sans-kr.ttf", variable: "--font-resume-korean", weight: "100 900", preload: false });
+const pages = [ResumeExperiencePage, ResumeQualificationsPage];
+
 export default function ResumePage() {
   return (
-    <main className="main-page">
-      <div className="preparation">
-        <h1>Resume</h1>
-        <p>The document is being prepared.</p>
-        <Link className="document-link" href="/">Back to main</Link>
-      </div>
-    </main>
+    <DocumentViewer title="Resume" total={pages.length} className={noto.variable}>
+      {pages.map((Page, index) => <Page key={index} pageNumber={index + 1} />)}
+    </DocumentViewer>
   );
 }

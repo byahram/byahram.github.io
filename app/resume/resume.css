@@ -1,0 +1,58 @@
+.a4-page.resume-page {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 210mm;
+  height: 297mm;
+  padding: 15mm;
+  background: #fff;
+  color: #000;
+  color-scheme: light;
+  font-family: Georgia, "Times New Roman", "Liberation Serif", var(--font-resume-korean), serif;
+  font-size: 10.5pt;
+  font-weight: 400;
+  line-height: 1.42;
+  letter-spacing: normal;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  user-select: text;
+}
+
+.resume-intro { margin-bottom: 18px; text-align: center; }
+.resume-intro h1 { font-size: 25pt; font-weight: 700; line-height: 1.1; }
+.resume-intro p { margin-top: .7mm; }
+.resume-links { display: flex; justify-content: center; gap: 4mm; margin-top: 1mm; }
+.resume-links a { text-decoration: underline; text-underline-offset: 2px; }
+
+.resume-page section + section { margin-top: 18px; }
+.resume-page h2 {
+  border-bottom: .5pt solid #555;
+  margin-bottom: 1mm;
+  font-size: 13pt;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.resume-entry { break-inside: avoid; }
+.resume-entry + .resume-entry { margin-top: 11px; }
+.resume-entry-heading { display: flex; justify-content: space-between; gap: 3mm; }
+.resume-entry-heading h3, .resume-skills dt { font-weight: 700; }
+.resume-entry-heading span { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.resume-entry ul { list-style: disc; padding-inline-start: 4mm; }
+.resume-skills div { display: flex; gap: 1.5mm; }
+.resume-skills dt { flex: 0 0 32mm; }
+
+.resume-continuation {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  font-size: 10.5pt;
+}
+
+.resume-page-number {
+  margin-top: auto;
+  padding-top: 12px;
+  text-align: center;
+  font-size: 10.5pt;
+  font-variant-numeric: tabular-nums;
+}

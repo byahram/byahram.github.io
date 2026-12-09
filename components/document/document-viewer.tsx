@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { ThemeToggle } from "../theme-toggle";
+import { ThemeToggle } from "@/app/theme-toggle";
+import "./viewer.css";
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
 const paperWidth = 210 * 96 / 25.4;
@@ -41,7 +42,7 @@ function ToolbarInput({ label, value, decimal = false, onApply }: {
   );
 }
 
-export function PortfolioViewer({ children, className, total }: { children: ReactNode; className: string; total: number }) {
+export function DocumentViewer({ children, className, title, total }: { children: ReactNode; className?: string; title: string; total: number }) {
   const viewport = useRef<HTMLDivElement>(null);
   const toolbar = useRef<HTMLDivElement>(null);
   const [dimensions, setDimensions] = useState({ mobile: false, width: paperWidth, height: paperHeight });
@@ -148,7 +149,7 @@ export function PortfolioViewer({ children, className, total }: { children: Reac
   }
 
   return (
-    <main className={`portfolio-viewer ${className}`} aria-label="Portfolio viewer">
+    <main className={className ? `portfolio-viewer ${className}` : "portfolio-viewer"} aria-label={`${title} viewer`}>
       <div className="portfolio-toolbar" ref={toolbar}>
         <div className="portfolio-toolbar-home">
           <Link className="header-icon" href="/" aria-label="Home" title="Home">
@@ -157,7 +158,7 @@ export function PortfolioViewer({ children, className, total }: { children: Reac
               <path d="M9 21v-7h6v7" />
             </svg>
           </Link>
-          <span className="portfolio-toolbar-title">Portfolio</span>
+          <span className="portfolio-toolbar-title">{title}</span>
         </div>
         <div className="portfolio-toolbar-controls">
           <div className="portfolio-controls" role="group" aria-label="Page navigation">
@@ -184,7 +185,7 @@ export function PortfolioViewer({ children, className, total }: { children: Reac
         </div>
         <ThemeToggle />
       </div>
-      <div className="portfolio-scroll" ref={viewport} tabIndex={0} role="region" aria-label="A4 portfolio pages">
+      <div className="portfolio-scroll" ref={viewport} tabIndex={0} role="region" aria-label={`A4 ${title.toLowerCase()} pages`}>
         <div className="portfolio-sheets" style={{ "--portfolio-scale": scale } as CSSProperties}>{children}</div>
       </div>
     </main>

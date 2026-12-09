@@ -6,7 +6,7 @@ import { ThemeToggle } from "./theme-toggle";
 
 export function SiteHeader() {
   const pathname = usePathname();
-  if (pathname === "/" || pathname === "/portfolio" || pathname === "/portfolio/") return null;
+  if (pathname === "/" || pathname === "/portfolio" || pathname === "/portfolio/" || pathname === "/resume" || pathname === "/resume/") return null;
 
   return (
     <header className="site-header site-container max-w-5xl">
