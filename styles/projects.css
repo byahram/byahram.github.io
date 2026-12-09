@@ -1,0 +1,66 @@
+.project-sections {
+  display: grid;
+  gap: var(--doc-section-gap);
+}
+
+.project-intro,
+.project-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: var(--doc-grid-gutter);
+}
+
+.project-intro,
+.project-decision {
+  border-top: 1px solid var(--doc-divider);
+  padding-top: var(--doc-row-padding);
+}
+
+.project-metadata,
+.project-entries {
+  display: grid;
+  align-content: start;
+  gap: var(--doc-row-padding);
+}
+
+.project-metadata dd {
+  font-weight: var(--doc-semibold);
+}
+
+.project-image-frame {
+  position: relative;
+  aspect-ratio: 3 / 1;
+  border: 1px solid var(--doc-divider);
+  background: var(--doc-surface);
+}
+
+.project-image-frame img {
+  object-fit: contain;
+}
+
+.project-workflow {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--doc-grid-gutter);
+}
+
+.project-workflow li {
+  position: relative;
+  display: grid;
+  align-content: center;
+  min-height: 16mm;
+  padding: var(--doc-row-padding);
+  border: 1px solid var(--doc-card-border);
+  text-align: center;
+}
+
+.project-workflow li + li::before {
+  content: "→";
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  width: var(--doc-grid-gutter);
+  transform: translateY(-50%);
+  color: var(--doc-secondary);
+}

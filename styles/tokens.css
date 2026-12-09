@@ -1,0 +1,68 @@
+.portfolio-viewer {
+  --doc-page-width: 210mm;
+  --doc-page-height: 297mm;
+  --doc-page-padding: 20mm;
+  --doc-content-width: calc(var(--doc-page-width) - 2 * var(--doc-page-padding));
+  --doc-content-height: calc(var(--doc-page-height) - 2 * var(--doc-page-padding));
+  --doc-grid-columns: 3;
+  --doc-grid-gutter: 7mm;
+
+  --doc-cover-background: #000;
+  --doc-cover-text: #fff;
+  --doc-paper: #fff;
+  --doc-primary: #111;
+  --doc-secondary: #666;
+  --doc-muted: #999;
+  --doc-divider: #e5e5e5;
+  --doc-card-border: #ddd;
+  --doc-surface: #f5f5f5;
+
+  --doc-serif: var(--font-playfair-display), var(--font-noto-sans-kr), Georgia, serif;
+  --doc-sans: var(--font-noto-sans-kr), sans-serif;
+  --doc-main-cover-title-size: 92pt;
+  --doc-main-cover-title-weight: 450;
+  --doc-main-cover-title-position: calc(var(--doc-page-height) * 0.55);
+  --doc-chapter-cover-title-size: 72pt;
+  --doc-chapter-cover-title-position: calc(var(--doc-page-height) * 0.32);
+  --doc-chapter-number-size: 44pt;
+  --doc-cover-title-line-height: 1.1;
+  --doc-cover-title-letter-spacing: -0.02em;
+  --doc-name-size: 18pt;
+  --doc-cover-role-size: 11pt;
+  --doc-chapter-number-gap: 8mm;
+  --doc-page-title: 22pt;
+  --doc-section-title: 14pt;
+  --doc-item-title: 11pt;
+  --doc-body: 10.5pt;
+  --doc-metadata: 9pt;
+  --doc-chapter-label: 8pt;
+  --doc-caption: 8.5pt;
+  --doc-footer: 8pt;
+  --doc-regular: 400;
+  --doc-semibold: 600;
+  --doc-bold: 700;
+  --doc-body-leading: 1.6;
+  --doc-heading-leading: 1.2;
+  --doc-letter-spacing: 0pt;
+  --doc-label-gap: 3mm;
+  --doc-title-gap: 8mm;
+  --doc-section-gap: 9mm;
+  --doc-card-padding: 4.5mm;
+  --doc-about-gap: 8mm;
+  --doc-footer-gap: 5mm;
+  --doc-row-padding: 3mm;
+  --doc-list-gap: 2mm;
+
+  --viewer-workspace-background: #e7e7ea;
+  --viewer-sidebar-background: #fff;
+  --viewer-toolbar-background: #fff;
+  --viewer-border: #e5e5e5;
+  --viewer-primary: #111;
+  --viewer-secondary: #666;
+  --viewer-active: #f0f0f0;
+  --viewer-sidebar-width: 280px;
+  --viewer-status-height: 32px;
+  --viewer-toolbar-height: 56px;
+  --viewer-document-gap: 24px;
+  --viewer-paper-shadow: 0 2px 5px #00000014, 0 12px 30px #00000012;
+}

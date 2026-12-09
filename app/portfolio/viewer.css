@@ -1,0 +1,56 @@
+.portfolio-viewer { background: color-mix(in srgb, var(--paper), var(--ink) 7%); }
+
+.portfolio-toolbar {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.portfolio-toolbar > button { justify-self: end; }
+.portfolio-toolbar-home, .portfolio-toolbar-controls, .portfolio-controls { display: flex; align-items: center; gap: 8px; }
+.portfolio-toolbar-title { font-size: .875rem; font-weight: 600; }
+.portfolio-controls { font-size: .875rem; font-variant-numeric: tabular-nums; }
+
+.portfolio-input {
+  width: 44px;
+  min-height: 36px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--ink) 7%, var(--paper));
+  text-align: center;
+}
+
+.portfolio-zoom .portfolio-input { width: 64px; }
+.portfolio-toolbar svg { width: 20px; height: 20px; }
+.portfolio-controls svg, .portfolio-fit-icon svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.portfolio-toolbar :is(a, button, input):focus-visible { outline-offset: -2px; }
+.portfolio-controls button:disabled { cursor: default; opacity: .4; }
+.portfolio-controls button:disabled:hover { background: transparent; }
+.portfolio-toolbar :is(a, button):not(:disabled):active { background: color-mix(in srgb, var(--ink) 13%, var(--paper)); }
+.portfolio-toolbar-divider { width: 1px; height: 24px; background: var(--line); }
+
+.portfolio-scroll { overflow-x: auto; padding: 24px 12px 12px; }
+.portfolio-sheets { display: grid; justify-items: center; gap: 16px; width: max-content; min-width: 100%; }
+.portfolio-sheets > .a4-page { zoom: var(--portfolio-scale); box-shadow: var(--viewer-paper-shadow); user-select: text; }
+
+@media (max-width: 600px), (hover: none) and (pointer: coarse) {
+  .portfolio-toolbar { padding: 3px 8px; }
+  .portfolio-toolbar svg { width: 16px; height: 16px; }
+  .portfolio-input { min-height: 44px; font-size: 1rem; }
+  .portfolio-toolbar-title, .portfolio-toolbar-divider, .portfolio-zoom, .portfolio-fit-icon { display: none; }
+  .portfolio-scroll { padding: 16px; }
+}
