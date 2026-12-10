@@ -56,6 +56,8 @@ Phase 08-1에서 Portfolio와 Resume의 디자인 방향, 유지 기준, 전체 
 
 Phase 08-7-B에서 영문 Resume의 경력과 기술을 1페이지로 정리하고, 2페이지에는 대표 프로젝트 Rewatch·K-Heroes와 자격·수상·국제 경험을 배치했습니다. Hybrid 디자인과 A4 2페이지 구성을 유지했습니다.
 
-Phase 08-7-C에서 영문 Resume 문구를 다듬고, PDF의 GitHub·Portfolio 링크가 절대 HTTPS URL로 출력되는 것을 검증했습니다. Phase 08-7-A의 Hybrid 디자인, Phase 08-7-B의 콘텐츠 개선, Phase 08-7-C의 최종 문구 및 링크 검증을 완료했습니다. Phase 08-7-D에서 최종 승인 사항을 반영하고 영문 PDF를 `public/documents/ahramkim_resume-en.pdf`에 등록했습니다. 영문 Resume는 Final Ready 상태입니다. GitHub Pages 배포, 국문 Resume, Portfolio 디자인·콘텐츠 개선은 대기 중입니다.
+Phase 08-7-A~D에서 영문 Resume의 Hybrid 디자인, 콘텐츠 개선, 링크 검증 및 최종 PDF 등록을 완료했습니다. Phase 08-7-E에서 GitHub Pages 운영 배포와 검증을 완료했습니다. [영문 Resume PDF](https://byahram.github.io/documents/ahramkim_resume-en.pdf)는 Released 상태입니다. 국문 Resume, Portfolio 디자인·콘텐츠 개선 및 Phase 09 Final QA는 대기 중입니다.
+
+운영 배포 커밋은 `ef8dc521f5d4dcb415e658ca9a06e1a0467aa374`입니다. 운영 PDF의 HTTP 200 응답, A4 2페이지, 등록 파일과 동일한 SHA-256을 확인했습니다. [GitHub Actions 배포 기록](https://github.com/byahram/byahram.github.io/actions/runs/48493124431)
 
 [문서 디자인 시스템](docs/design-system.md) · [프로젝트 기획 및 로드맵](docs/planning.md)

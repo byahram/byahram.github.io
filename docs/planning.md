@@ -40,4 +40,8 @@ Admin, Dashboard, 별도 Profile, Settings, Export History, 별도 Builder 경�
 - **Phase 08-7-A** · 영문 Resume Hybrid 디자인 확정 및 적용
 - **Phase 08-7-B** · 영문 Resume 경력·기술 및 대표 프로젝트 콘텐츠 개선과 A4 출력 검증 완료
 - **Phase 08-7-C** · 영문 Resume 최종 문구 및 PDF 절대 HTTPS 링크 구현·검증 완료
-- **Phase 08-7-D** · 최종 승인 사항 반영 및 영문 PDF 로컬 등록 완료. English Resume는 Final Ready. GitHub Pages 배포, 국문 Resume, Portfolio 디자인·콘텐츠 개선은 대기
+- **Phase 08-7-D** · 최종 승인 사항 반영 및 영문 PDF 등록 완료
+- **Phase 08-7-E** · GitHub Pages 운영 배포 및 검증 완료. English Resume는 Released. 국문 Resume 및 Portfolio 디자인·콘텐츠 개선은 대기
+  - 배포 커밋 `ef8dc521f5d4dcb415e658ca9a06e1a0467aa374`. [GitHub Actions 배포 기록](https://github.com/byahram/byahram.github.io/actions/runs/48493124431)
+  - [운영 영문 Resume PDF](https://byahram.github.io/documents/ahramkim_resume-en.pdf)는 HTTP 200, `application/pdf`, A4 2페이지, 110,811 bytes를 확인했습니다. SHA-256은 등록 파일과 동일한 `ee61e6368df7ed22ef3274a79e23c6a4a1e653b80af3ae87941d1feaa2c5996e`입니다.
+- **Phase 09 Final QA** · 대기
