@@ -9,61 +9,113 @@ export function resumePdfFilename(language: ResumeLanguage) {
   return `Ahram-Kim-Resume-${language.toUpperCase()}.pdf`;
 }
 
-export const englishExperience = {
-  Triup: {
-    role: "Freelance · Full-Stack Development · AI Integration · SaaS",
-    bullets: [
-      "Developed tools for diagnosing and improving SEO and GEO.",
-      "Built a SaaS CRM web application with Next.js and APIs for configuration and data management with NestJS.",
-      "Improved existing PHP and CodeIgniter features and developed new service features.",
-      "Built consultation automation with n8n and LLMs, multilingual translation with FastAPI, and RAG-enabled CRM features.",
-    ],
-  },
-  "Once Interactive": {
-    role: "Full-time · Development Team, Associate (대리) · Frontend Development, Performance & Technical SEO",
-    bullets: [
-      "Implemented JWT authentication and role-based access control.",
-      "Built a technical training SPA in Vue.js 3, using Pinia, Vue Router, and Axios for state, routing, and API integration.",
-      "Parallelized API requests, introduced caching, and set up and maintained Jenkins CI/CD.",
-      "Developed and maintained a corporate website and improved Nuxt.js SSR and technical SEO.",
-    ],
-  },
-  CTK: {
-    role: "Full-time · B2B Platform · Frontend & API Integration",
-    bullets: [
-      "Developed Laravel features and integrated APIs for product listings, international registration, and CMS content, banners, and membership.",
-      "Built and maintained the frontend of a global B2B platform with Vue.js and Vuex.",
-      "Updated sitemaps and robots.txt to improve crawlability and provided technical support for a U.S. fulfillment system.",
-    ],
-  },
-} satisfies Record<string, { role: string; bullets: readonly string[] }>;
+export const englishSummary = "Software Engineer with experience in full-stack development, AI integration, and enterprise web applications. Skilled in building web services, LLM-powered applications, RAG pipelines, and backend APIs. Experienced in developing and maintaining B2B and SaaS platforms, optimizing web performance, and collaborating with cross-functional and international teams.";
 
-export const englishProjects = {
-  janggun: {
-    title: "Janggun-i (장군이)",
-    subtitle: "RAG-based Korean history learning service",
+export const englishExperience = [
+  {
+    company: "Triup",
+    role: "Freelance Software Engineer — Full-Stack & AI Engineering",
+    period: "Jan 2026 – Present",
     bullets: [
-      "Built a dual-retrieval workflow for textbooks and historical sources.",
-      "Combined retrieved evidence with historical personas to generate responses.",
-      "Separated vector database retrieval from model inference with vLLM.",
+      "Developed a FastAPI-based AI server, migrating n8n translation workflows to LangGraph pipelines supporting six foreign languages, terminology management, and output validation.",
+      "Built LLM-powered conversational assistants, RAG data pipelines, and internal web applications using Next.js and TypeScript.",
+      "Developed an end-to-end SEO and GEO diagnostic platform with 99 evaluation criteria across AI engines, backend APIs, and web applications.",
+      "Secured APIs, enforced access controls, and managed atomic execution with NestJS, Redis, and Lua.",
     ],
   },
-  mindlog: {
-    title: "MindLog",
-    subtitle: "Lightweight emotion analysis API",
+  {
+    company: "Once Interactive",
+    role: "Frontend Developer",
+    period: "Mar 2024 – Apr 2025",
     bullets: [
-      "Built a KcELECTRA model using multi-task learning.",
-      "Evaluated the trade-off between lightweight inference and emotion analysis accuracy.",
-      "Optimized the model and its inference pipeline for CPUs.",
+      "Led the Vue.js 3 and Pinia rebuild of an enterprise training platform as sole frontend developer.",
+      "Implemented JWT authentication, role-based access control, and performance optimizations through parallel API requests and client-side caching.",
+      "Improved a Nuxt.js corporate site’s SSR, structured data, technical SEO, and accessibility.",
+      "Built Jenkins CI/CD and reusable UI components to simplify development and deployment.",
     ],
   },
-  gec: {
-    title: "GEC",
-    subtitle: "T5 model for grammar and typo correction",
+  {
+    company: "CTK",
+    role: "Frontend Developer",
+    period: "Nov 2022 – Feb 2024",
     bullets: [
-      "Preprocessed real-world errors and prepared correction examples.",
-      "Used oversampling to supplement underrepresented error types.",
-      "Applied LoRA for parameter-efficient fine-tuning of T5.",
+      "Built and maintained customer, partner, and admin apps for a global B2B beauty platform.",
+      "Built multi-step product registration workflows with Vue.js and Vuex, international registration features, and administrative CMS tools.",
+      "Improved technical SEO through metadata, sitemaps, URL structures, and initial HTML optimization.",
     ],
   },
-} satisfies Record<string, { title: string; subtitle: string; bullets: readonly string[] }>;
+] as const;
+
+export const englishSkills = [
+  ["Languages", "JavaScript, TypeScript, Python, PHP, Java"],
+  ["Frontend", "React, Next.js, Vue.js, Nuxt.js, Tailwind CSS, Pinia, Vuex"],
+  ["Backend", "Node.js, NestJS, FastAPI, Laravel, REST APIs, Prisma"],
+  ["AI & Machine Learning", "LangGraph, LangChain, RAG, OpenAI API, Claude API, Prompt Engineering, PyTorch, Hugging Face, Transformers"],
+  ["Data & Search", "PostgreSQL, MySQL, Redis, Supabase, Pinecone, pgvector, DynamoDB"],
+  ["Automation & DevOps", "n8n, Docker, Git, GitHub Actions, Jenkins, RabbitMQ"],
+  ["Web Optimization", "SEO, GEO, SSR, JSON-LD, Web Accessibility"],
+] as const;
+
+export const englishProjects = [
+  {
+    title: "Rewatch — AI-Powered Video Intelligence",
+    period: "2026",
+    role: "AI & Backend Developer · BUILDERTHON Finalist",
+    overview: "An AI-powered learning platform that enables users to search video content through natural language and retrieve relevant video segments.",
+    bullets: [
+      "Built a pipeline for transcription, RAG retrieval, and AI answers linked to original video timestamps.",
+      "Built and deployed the MVP with a cross-functional team in 96 hours and advanced to the finals.",
+    ],
+  },
+  {
+    title: "K-Heroes — Interactive AI History Simulation",
+    period: "2026",
+    role: "AI & Backend Developer · Public Data Application",
+    overview: "An interactive learning platform combining public cultural datasets with generative AI to simulate historical decisions and explore regional heritage.",
+    bullets: [
+      "Developed data preprocessing and RAG retrieval pipelines using public historical and cultural datasets.",
+      "Implemented AI-driven scenario generation and validation workflows for interactive historical simulations.",
+    ],
+  },
+  { title: "One Thing! — AI Project Coaching", detail: "Built AI search, recommendations, and roadmap coaching." },
+  { title: "Route-check — Travel Itinerary Validation", detail: "Built public tourism data APIs for routing, itinerary validation, and recommendations." },
+  { title: "Janggun-i — Korean History RAG Application", detail: "Built dual retrieval, persona-based responses, and vLLM inference." },
+  { title: "MindLog — Emotion Analysis API", detail: "Built KcELECTRA multi-task emotion classification for CPU inference." },
+  { title: "GEC — Grammatical Error Correction", detail: "Fine-tuned T5 with LoRA and oversampling." },
+] as const;
+
+export const englishCertificationTitles = {
+  "정보처리기사": "Engineer Information Processing",
+  SQLD: "SQL Developer (SQLD)",
+  ADsP: "Advanced Data Analytics Semi-Professional (ADsP)",
+} as const;
+
+const englishMonthYear = new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
+
+export function formatEnglishResumeDate(date: string) {
+  const [year, month] = date.split(".").map(Number);
+  return year && month >= 1 && month <= 12
+    ? englishMonthYear.format(new Date(Date.UTC(year, month - 1)))
+    : date;
+}
+
+export const englishAward = {
+  title: "BUILDERTHON 2026 — Special Award",
+  role: "Fast Campus | AI & Backend Developer",
+  detail: "Developed One Thing!, an AI-powered project coaching service featuring personalized roadmaps, search, and recommendations. Delivered a functional MVP within 18 hours and received a Special Award.",
+} as const;
+
+export const englishInternationalExperience = [
+  {
+    title: "CTK USA — WMS & Fulfillment Support",
+    period: "Apr 2023",
+    location: "United States",
+    detail: "One-month assignment supporting WMS and fulfillment, troubleshooting, and coordinating U.S. and Korean teams.",
+  },
+  {
+    title: "Cosmopack Asia 2023",
+    period: "Nov 2023",
+    location: "Hong Kong",
+    detail: "Demoed CTKCLIP for global partners, answered technical questions, and supported on-site IT.",
+  },
+] as const;

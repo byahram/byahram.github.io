@@ -38,4 +38,4 @@ Admin, Dashboard, 별도 Profile, Settings, Export History, 별도 Builder 경�
 - **Phase 08-1** · [Portfolio 및 Resume 디자인 시스템](design-system.md) 확정
 - **Phase 08-2** · Portfolio 페이지별 콘텐츠 및 레이아웃 개선은 영문 Resume 우선 작업 이후로 보류
 - **Phase 08-7-A** · 영문 Resume Hybrid 디자인 확정 및 적용
-- **Phase 08-7-B** · 별도 승인 후 영문 Resume 콘텐츠 검토
+- **Phase 08-7-B** · 영문 Resume 경력·기술 및 대표 프로젝트 콘텐츠 개선과 A4 출력 검증 완료

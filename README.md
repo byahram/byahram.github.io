@@ -54,4 +54,6 @@ Phase 07에서 Legacy를 비공개로 백업하고 별도 경로에서 복원 �
 
 Phase 08-1에서 Portfolio와 Resume의 디자인 방향, 유지 기준, 전체 페이지 구성과 검증 원칙을 확정했습니다. 페이지별 수정은 Phase 08-2 승인 이후 진행합니다.
 
+Phase 08-7-B에서 영문 Resume의 경력과 기술을 1페이지로 정리하고, 2페이지에는 대표 프로젝트 Rewatch·K-Heroes와 자격·수상·국제 경험을 배치했습니다. Hybrid 디자인과 A4 2페이지 구성을 유지했습니다.
+
 [문서 디자인 시스템](docs/design-system.md) · [프로젝트 기획 및 로드맵](docs/planning.md)

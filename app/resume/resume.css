@@ -88,3 +88,13 @@
 .resume-page[lang="en"] .resume-entry-heading { align-items: baseline; }
 .resume-page[lang="en"] .resume-entry-heading h3 { font-weight: 650; }
 .resume-page[lang="en"] .resume-skills dt { flex-basis: 36mm; }
+
+.resume-page[lang="en"][data-page-number="1"] section + section { margin-top: 14px; }
+.resume-page[lang="en"][data-page-number="1"] .resume-skills dt { flex-basis: 43mm; }
+.resume-page[lang="en"][data-page-number="2"] section + section { margin-top: 24px; }
+
+.resume-page[lang="en"] :is([aria-labelledby="resume-projects"], [aria-labelledby="resume-international"])
+  .resume-entry + .resume-entry { margin-top: 20px; }
+.resume-page[lang="en"] .resume-entry-context { font-weight: 600; }
+.resume-page[lang="en"] .resume-entry-overview { margin-block: 3px; }
+.resume-page[lang="en"] .resume-certifications .resume-entry + .resume-entry { margin-top: 2px; }
