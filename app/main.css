@@ -19,6 +19,7 @@ body:has(.landing-page) {
 }
 
 .landing-documents {
+  width: 100%;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -89,3 +90,20 @@ body:has(.landing-page) {
 @media (prefers-reduced-motion: reduce) {
   .landing-document { transition: none; }
 }
+
+.landing-document:disabled, .landing-language:disabled { opacity: .55; }
+.landing-document:disabled:hover, .landing-resume:hover {
+  border-color: color-mix(in srgb, var(--ink), transparent 77%);
+  background: color-mix(in srgb, var(--paper), transparent 35%);
+}
+
+.landing-language {
+  display: inline-grid;
+  min-width: 36px;
+  min-height: 32px;
+  place-items: center;
+  border-radius: 5px;
+  font-size: .8125rem;
+}
+
+a.landing-language:hover { background: color-mix(in srgb, var(--paper), var(--ink) 8%); }

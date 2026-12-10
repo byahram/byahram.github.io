@@ -15,7 +15,7 @@
 }
 
 .portfolio-toolbar > button { justify-self: end; }
-.portfolio-toolbar-home, .portfolio-toolbar-controls, .portfolio-controls { display: flex; align-items: center; gap: 8px; }
+.portfolio-toolbar-start, .portfolio-toolbar-controls, .portfolio-controls { display: flex; align-items: center; gap: 8px; }
 .portfolio-toolbar-title { font-size: .875rem; font-weight: 600; }
 .portfolio-controls { font-size: .875rem; font-variant-numeric: tabular-nums; }
 
@@ -64,7 +64,10 @@
   .document-sidebar-toggle, .document-workspace > aside { display: none; }
 }
 
-.portfolio-toolbar-actions { justify-self: end; display: flex; align-items: center; }
+.document-export {
+  position: absolute;
+  inset-inline-end: 52px;
+}
 .document-export button:disabled { opacity: .4; cursor: default; }
 
 .document-export-options,
@@ -93,5 +96,12 @@
 .document-export-error { max-width: 260px; padding: 8px; }
 
 @media (max-width: 600px), (hover: none) and (pointer: coarse) {
-  .document-export, .document-export-options { display: none; }
+  .portfolio-toolbar-start { visibility: hidden; }
+  .document-export { inset-inline: 8px auto; }
+  .document-export-options, .document-export-error { inset: 56px auto auto 8px; max-width: calc(100vw - 16px); }
+}
+
+.document-export-help { display: none; padding: 6px 12px; max-width: 250px; color: var(--muted); }
+@media (max-width: 600px), (hover: none) and (pointer: coarse) {
+  .document-export-help { display: block; }
 }

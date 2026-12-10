@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
-import { SiteHeader } from "./site-header";
 import { ThemeSync } from "./theme-toggle";
 import "./globals.css";
 
@@ -16,7 +15,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={geist.variable}>
       <body>
         <ThemeSync />
-        <SiteHeader />
         {children}
       </body>
     </html>

@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { ThemeToggle } from "@/app/theme-toggle";
 import { DocumentExport } from "./document-export";
 import "./viewer.css";
@@ -186,13 +185,7 @@ export function DocumentViewer({ children, className, title, total, pageIds, sid
   return (
     <main className={className ? `portfolio-viewer ${className}` : "portfolio-viewer"} aria-label={`${title} viewer`}>
       <div className="portfolio-toolbar" ref={toolbar}>
-        <div className="portfolio-toolbar-home">
-          <Link className="header-icon" href="/" aria-label="Home" title="Home">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-              <path d="M9 21v-7h6v7" />
-            </svg>
-          </Link>
+        <div className="portfolio-toolbar-start">
           {sidebar && (
             <button className="header-icon document-sidebar-toggle" type="button" aria-expanded={sidebarOpen}
               aria-controls={sidebarOpen ? sidebarId : undefined} aria-label="Toggle pages sidebar" title="Toggle pages sidebar"
@@ -227,10 +220,8 @@ export function DocumentViewer({ children, className, title, total, pageIds, sid
             </svg>
           </button>
         </div>
-        <div className="portfolio-toolbar-actions">
-          <DocumentExport filename={exportFilename} total={total} current={Math.min(current, total)} viewport={viewport} />
-          <ThemeToggle />
-        </div>
+        <DocumentExport filename={exportFilename} total={total} current={Math.min(current, total)} viewport={viewport} />
+        <ThemeToggle />
       </div>
       <div className={sidebar ? "document-workspace" : undefined}>
         {sidebarOpen && sidebar && (

@@ -36,7 +36,7 @@
 .pages-sidebar .pages-drag { display: grid; min-height: 26px; place-items: center; cursor: grab; }
 
 @media (max-width: 720px) {
-  .portfolio-toolbar-home:has(.document-sidebar-toggle) .portfolio-toolbar-title { display: none; }
+  .portfolio-toolbar-start:has(.document-sidebar-toggle) .portfolio-toolbar-title { display: none; }
 }
 
 .pages-sidebar-item-title { flex: 1; }

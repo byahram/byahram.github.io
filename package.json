@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:public": "node scripts/build-public.mjs",
     "lint": "eslint"
   },
   "dependencies": {
