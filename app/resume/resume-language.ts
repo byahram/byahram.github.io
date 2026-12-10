@@ -19,7 +19,7 @@ export const englishExperience = [
     bullets: [
       "Developed a FastAPI-based AI server and migrated n8n translation workflows to LangGraph, supporting six target languages with terminology management and output validation.",
       "Built LLM-powered conversational assistants, RAG data pipelines, and internal web tools using Next.js and TypeScript.",
-      "Developed an SEO and GEO diagnostics platform spanning AI engines, backend APIs, and web applications, with 99 evaluation criteria.",
+      "Developed an SEO and GEO diagnostics platform spanning AI engines, backend APIs, and web applications.",
       "Improved diagnostic reliability with atomic Redis and Lua operations and NestJS API access controls.",
     ],
   },
@@ -64,7 +64,7 @@ export const englishProjects = [
     overview: "An AI-powered learning platform that enables natural-language search across video content and retrieval of relevant video segments.",
     bullets: [
       "Built video transcription, semantic retrieval, and AI answers linked to source timestamps.",
-      "Delivered a finalist MVP within 96 hours with a cross-functional team.",
+      "Collaborated with a cross-functional team to deliver an MVP, advancing to the hackathon finals.",
     ],
   },
   {
@@ -100,9 +100,9 @@ export function formatEnglishResumeDate(date: string) {
 }
 
 export const englishAward = {
-  title: "2026 Fast Builderthon — Special Award",
+  title: "2026 Fast Builderthon — NVIDIA Special Award",
   role: "Fast Campus | AI & Backend Developer",
-  detail: "Co-developed One Thing!, an AI-powered project coaching service featuring personalized roadmaps, search, and recommendations. Our team delivered a functional MVP within 18 hours and received a Special Award.",
+  detail: "Co-developed One Thing!, an AI-powered project coaching service featuring personalized roadmaps, search, and recommendations. Our team delivered a functional MVP within 18 hours and received the NVIDIA Special Award.",
 } as const;
 
 export const englishInternationalExperience = [

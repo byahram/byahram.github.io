@@ -39,4 +39,5 @@ Admin, Dashboard, 별도 Profile, Settings, Export History, 별도 Builder 경�
 - **Phase 08-2** · Portfolio 페이지별 콘텐츠 및 레이아웃 개선은 영문 Resume 우선 작업 이후로 보류
 - **Phase 08-7-A** · 영문 Resume Hybrid 디자인 확정 및 적용
 - **Phase 08-7-B** · 영문 Resume 경력·기술 및 대표 프로젝트 콘텐츠 개선과 A4 출력 검증 완료
-- **Phase 08-7-C** · 영문 Resume 최종 문구 및 PDF 절대 HTTPS 링크 구현·검증 완료. 공식 명칭 및 사실관계 최종 확인과 공개 PDF 등록은 대기
+- **Phase 08-7-C** · 영문 Resume 최종 문구 및 PDF 절대 HTTPS 링크 구현·검증 완료
+- **Phase 08-7-D** · 최종 승인 사항 반영 및 영문 PDF 로컬 등록 완료. English Resume는 Final Ready. GitHub Pages 배포, 국문 Resume, Portfolio 디자인·콘텐츠 개선은 대기
