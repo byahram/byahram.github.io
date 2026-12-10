@@ -10,8 +10,9 @@ import { janggun } from "@/data/projects/personal/janggun";
 import { mindlog } from "@/data/projects/personal/mindlog";
 import { skills } from "@/data/skills";
 import {
-  englishAward, englishCertificationTitles, englishExperience, englishInternationalExperience,
-  englishProjects, englishSkills, englishSummary, formatEnglishResumeDate, resumePageTitles, type ResumeLanguage,
+  englishAward, englishCertificationTitles, englishInternationalExperience, englishProfiles, englishProjectOrder,
+  englishProjects, getEnglishExperience, getEnglishSkills, formatEnglishResumeDate, resumePageTitles,
+  type EnglishResumePosition, type ResumeLanguage,
 } from "./resume-language";
 
 const additionalResponsibilities: Readonly<Record<string, readonly string[]>> = {
@@ -53,35 +54,43 @@ function Entry({ title, period, children }: { title: string; period?: string; ch
   );
 }
 
-function ResumeSheet({ pageNumber, language, children }: { pageNumber: number; language: ResumeLanguage; children: ReactNode }) {
+function ResumeSheet({ pageNumber, language, position, children }: {
+  pageNumber: number;
+  language: ResumeLanguage;
+  position?: EnglishResumePosition;
+  children: ReactNode;
+}) {
   return (
-    <article className="a4-page resume-page" aria-label={resumePageTitles[language][pageNumber - 1]} lang={language} data-page-number={pageNumber}>
+    <article className="a4-page resume-page" aria-label={resumePageTitles[language][pageNumber - 1]} lang={language} data-page-number={pageNumber} data-position={position}>
       {children}
       <footer className="resume-page-number" aria-label={language === "ko" ? `${pageNumber}페이지` : `Page ${pageNumber}`}>{pageNumber}</footer>
     </article>
   );
 }
 
-function EnglishExperiencePage({ pageNumber }: { pageNumber: number }) {
+function EnglishExperiencePage({ pageNumber, position }: { pageNumber: number; position: EnglishResumePosition }) {
   return (
     <ResumeSheet pageNumber={pageNumber} language="en">
       <header className="resume-intro">
         <h1 id="resume-name">{profile.englishName}</h1>
-        <p>Software Engineer</p>
+        <p>{englishProfiles[position].title}</p>
         <div className="resume-links">
+          <a href="mailto:ahram0223@naver.com">ahram0223@naver.com</a>
+          <span aria-hidden="true">·</span>
           <a href={githubProfileUrl}>GitHub</a>
+          <span aria-hidden="true">·</span>
           <a href="https://byahram.github.io/">Portfolio Website</a>
         </div>
       </header>
 
       <section aria-labelledby="resume-summary">
         <h2 id="resume-summary">Professional Summary</h2>
-        <p>{englishSummary}</p>
+        <p>{englishProfiles[position].summary}</p>
       </section>
 
       <section aria-labelledby="resume-experience">
         <h2 id="resume-experience">Professional Experience</h2>
-        {englishExperience.map(({ company, role, period, bullets }) => (
+        {getEnglishExperience(position).map(({ company, role, period, bullets }) => (
           <Entry key={company} title={company} period={period}>
             <p>{role}</p>
             <ul>{bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
@@ -91,7 +100,7 @@ function EnglishExperiencePage({ pageNumber }: { pageNumber: number }) {
       <section aria-labelledby="resume-skills">
         <h2 id="resume-skills">Technical Skills</h2>
         <dl className="resume-skills">
-          {englishSkills.map(([label, technologies]) => (
+          {getEnglishSkills(position).map(([label, technologies]) => (
             <div key={label}><dt>{label}</dt><dd>{technologies}</dd></div>
           ))}
         </dl>
@@ -100,10 +109,10 @@ function EnglishExperiencePage({ pageNumber }: { pageNumber: number }) {
   );
 }
 
-function EnglishQualificationsPage({ pageNumber }: { pageNumber: number }) {
+function EnglishQualificationsPage({ pageNumber, position }: { pageNumber: number; position: EnglishResumePosition }) {
   const degree = academicEducation[0];
   return (
-    <ResumeSheet pageNumber={pageNumber} language="en">
+    <ResumeSheet pageNumber={pageNumber} language="en" position={position}>
       <header className="resume-continuation">
         <strong>{profile.englishName}</strong>
         <span>Resume</span>
@@ -111,13 +120,17 @@ function EnglishQualificationsPage({ pageNumber }: { pageNumber: number }) {
 
       <section aria-labelledby="resume-projects">
         <h2 id="resume-projects">Selected Projects</h2>
-        {englishProjects.filter((project) => "overview" in project).map(({ title, period, role, overview, bullets }) => (
-          <Entry key={title} title={title} period={period}>
-            <p className="resume-entry-context">{role}</p>
-            <p className="resume-entry-overview">{overview}</p>
-            <ul>{bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
-          </Entry>
-        ))}
+        {englishProjectOrder[position].map((id) => {
+          const project = englishProjects[id];
+          const bullets = "bullets" in project ? project.bullets : [project[position]];
+          return (
+            <Entry key={id} title={project.title} period={project.period}>
+              <p className="resume-entry-context">{project.role}</p>
+              <p className="resume-entry-overview">{project.overview}</p>
+              <ul>{bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
+            </Entry>
+          );
+        })}
       </section>
 
       <section aria-labelledby="resume-education">
@@ -157,8 +170,8 @@ function EnglishQualificationsPage({ pageNumber }: { pageNumber: number }) {
   );
 }
 
-export function ResumeExperiencePage({ pageNumber, language }: { pageNumber: number; language: ResumeLanguage }) {
-  if (language === "en") return <EnglishExperiencePage pageNumber={pageNumber} />;
+export function ResumeExperiencePage({ pageNumber, language, position }: { pageNumber: number; language: ResumeLanguage; position: EnglishResumePosition }) {
+  if (language === "en") return <EnglishExperiencePage pageNumber={pageNumber} position={position} />;
   return (
     <ResumeSheet pageNumber={pageNumber} language={language}>
       <header className="resume-intro">
@@ -205,8 +218,8 @@ export function ResumeExperiencePage({ pageNumber, language }: { pageNumber: num
   );
 }
 
-export function ResumeQualificationsPage({ pageNumber, language }: { pageNumber: number; language: ResumeLanguage }) {
-  if (language === "en") return <EnglishQualificationsPage pageNumber={pageNumber} />;
+export function ResumeQualificationsPage({ pageNumber, language, position }: { pageNumber: number; language: ResumeLanguage; position: EnglishResumePosition }) {
+  if (language === "en") return <EnglishQualificationsPage pageNumber={pageNumber} position={position} />;
   return (
     <ResumeSheet pageNumber={pageNumber} language={language}>
       <header className="resume-continuation">

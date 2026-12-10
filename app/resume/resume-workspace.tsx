@@ -3,12 +3,22 @@
 import { useContext, useEffect, useId, useState } from "react";
 import { DocumentSidebarContext, DocumentViewer } from "@/components/document/document-viewer";
 import { ResumeExperiencePage, ResumeQualificationsPage } from "./resume-document";
-import { resumePdfFilename, resumePageTitles, type ResumeLanguage } from "./resume-language";
+import { resumePdfFilename, resumePageTitles, type EnglishResumePosition, type ResumeLanguage } from "./resume-language";
 
 const languageKey = "byahram-resume-language";
 const languages = [{ id: "ko", label: "Korean (KO)" }, { id: "en", label: "English (EN)" }] as const;
 
-function ResumeSidebar({ language, onChange }: { language: ResumeLanguage; onChange: (language: ResumeLanguage) => void }) {
+const positions = [
+  { id: "software", label: "Frontend · Backend · AI" },
+  { id: "ai", label: "AI · Data · Automation" },
+] as const;
+
+function ResumeSidebar({ language, onChange, position, onPositionChange }: {
+  language: ResumeLanguage;
+  onChange: (language: ResumeLanguage) => void;
+  position: EnglishResumePosition;
+  onPositionChange: (position: EnglishResumePosition) => void;
+}) {
   const controls = useContext(DocumentSidebarContext);
   const radioName = useId();
   if (!controls) return null;
@@ -24,6 +34,17 @@ function ResumeSidebar({ language, onChange }: { language: ResumeLanguage; onCha
           </label>
         ))}
       </fieldset>
+      {language === "en" && (
+        <fieldset className="resume-sidebar-options">
+          <legend>Focus</legend>
+          {positions.map(({ id, label }) => (
+            <label key={id}>
+              <input type="radio" name={`${radioName}-position`} checked={position === id} onChange={() => onPositionChange(id)} />
+              {label}
+            </label>
+          ))}
+        </fieldset>
+      )}
       <div className="pages-sidebar-list resume-sidebar-list">
         <h2 className="pages-group">Pages</h2>
         <ol>
@@ -49,6 +70,7 @@ export const resumePages = [ResumeExperiencePage, ResumeQualificationsPage] as c
 
 export function ResumeWorkspace({ className }: { className: string }) {
   const [language, setLanguage] = useState<ResumeLanguage>("ko");
+  const [position, setPosition] = useState<EnglishResumePosition>("software");
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
@@ -71,9 +93,9 @@ export function ResumeWorkspace({ className }: { className: string }) {
   }
 
   return (
-    <DocumentViewer title="Resume" className={className} total={resumePages.length} documentKey={language} exportFilename={resumePdfFilename(language)}
-      sidebar={<ResumeSidebar language={language} onChange={changeLanguage} />}>
-      {resumePages.map((Page, index) => <Page key={index} pageNumber={index + 1} language={language} />)}
+    <DocumentViewer title="Resume" className={className} total={resumePages.length} documentKey={language === "en" ? position : language} exportFilename={resumePdfFilename(language, position)}
+      sidebar={<ResumeSidebar language={language} onChange={changeLanguage} position={position} onPositionChange={setPosition} />}>
+      {resumePages.map((Page, index) => <Page key={index} pageNumber={index + 1} language={language} position={position} />)}
     </DocumentViewer>
   );
 }

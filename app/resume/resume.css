@@ -75,7 +75,14 @@
 }
 
 .resume-page[lang="en"] .resume-intro > p { margin-top: 4px; }
-.resume-page[lang="en"] .resume-links { margin-top: 5px; }
+.resume-page[lang="en"] .resume-links {
+  align-items: baseline;
+  gap: .55em;
+  margin-top: 5px;
+  color: #666;
+}
+
+.resume-page[lang="en"] .resume-links a { color: inherit; }
 
 .resume-page[lang="en"] h2 {
   font-size: 15pt;
@@ -92,6 +99,7 @@
 .resume-page[lang="en"][data-page-number="1"] section + section { margin-top: 14px; }
 .resume-page[lang="en"][data-page-number="1"] .resume-skills dt { flex-basis: 43mm; }
 .resume-page[lang="en"][data-page-number="2"] section + section { margin-top: 24px; }
+.resume-page[lang="en"][data-page-number="2"][data-position="ai"] section + section { margin-top: 20px; }
 
 .resume-page[lang="en"] :is([aria-labelledby="resume-projects"], [aria-labelledby="resume-international"])
   .resume-entry + .resume-entry { margin-top: 20px; }
