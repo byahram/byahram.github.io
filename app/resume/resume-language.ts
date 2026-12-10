@@ -9,7 +9,7 @@ export function resumePdfFilename(language: ResumeLanguage) {
   return `Ahram-Kim-Resume-${language.toUpperCase()}.pdf`;
 }
 
-export const englishSummary = "Software Engineer with experience in full-stack development, AI integration, and enterprise web applications. Skilled in building web services, LLM-powered applications, RAG pipelines, and backend APIs. Experienced in developing and maintaining B2B and SaaS platforms, optimizing web performance, and collaborating with cross-functional and international teams.";
+export const englishSummary = "Software engineer with experience in full-stack development, AI engineering, and enterprise web applications. Builds LLM-powered services, retrieval-augmented generation (RAG) pipelines, and backend APIs for B2B and SaaS platforms. Combines frontend expertise with backend development, AI integration, and cross-functional collaboration in international environments.";
 
 export const englishExperience = [
   {
@@ -17,10 +17,10 @@ export const englishExperience = [
     role: "Freelance Software Engineer — Full-Stack & AI Engineering",
     period: "Jan 2026 – Present",
     bullets: [
-      "Developed a FastAPI-based AI server, migrating n8n translation workflows to LangGraph pipelines supporting six foreign languages, terminology management, and output validation.",
-      "Built LLM-powered conversational assistants, RAG data pipelines, and internal web applications using Next.js and TypeScript.",
-      "Developed an end-to-end SEO and GEO diagnostic platform with 99 evaluation criteria across AI engines, backend APIs, and web applications.",
-      "Secured APIs, enforced access controls, and managed atomic execution with NestJS, Redis, and Lua.",
+      "Developed a FastAPI-based AI server and migrated n8n translation workflows to LangGraph, supporting six target languages with terminology management and output validation.",
+      "Built LLM-powered conversational assistants, RAG data pipelines, and internal web tools using Next.js and TypeScript.",
+      "Developed an SEO and GEO diagnostics platform spanning AI engines, backend APIs, and web applications, with 99 evaluation criteria.",
+      "Improved diagnostic reliability with atomic Redis and Lua operations and NestJS API access controls.",
     ],
   },
   {
@@ -28,10 +28,10 @@ export const englishExperience = [
     role: "Frontend Developer",
     period: "Mar 2024 – Apr 2025",
     bullets: [
-      "Led the Vue.js 3 and Pinia rebuild of an enterprise training platform as sole frontend developer.",
-      "Implemented JWT authentication, role-based access control, and performance optimizations through parallel API requests and client-side caching.",
+      "As sole frontend developer, led an enterprise training platform rebuild with Vue.js 3 and Pinia.",
+      "Implemented JWT authentication and role-based access control, and improved load performance through parallel API requests and client-side caching.",
       "Improved a Nuxt.js corporate site’s SSR, structured data, technical SEO, and accessibility.",
-      "Built Jenkins CI/CD and reusable UI components to simplify development and deployment.",
+      "Set up Jenkins CI/CD and built reusable UI components to streamline development and deployment.",
     ],
   },
   {
@@ -39,8 +39,8 @@ export const englishExperience = [
     role: "Frontend Developer",
     period: "Nov 2022 – Feb 2024",
     bullets: [
-      "Built and maintained customer, partner, and admin apps for a global B2B beauty platform.",
-      "Built multi-step product registration workflows with Vue.js and Vuex, international registration features, and administrative CMS tools.",
+      "Built and maintained customer, partner, and admin applications for a global B2B beauty platform.",
+      "Implemented multi-step product registration workflows using Vue.js and Vuex, international user registration features, and administrative CMS tools.",
       "Improved technical SEO through metadata, sitemaps, URL structures, and initial HTML optimization.",
     ],
   },
@@ -50,21 +50,21 @@ export const englishSkills = [
   ["Languages", "JavaScript, TypeScript, Python, PHP, Java"],
   ["Frontend", "React, Next.js, Vue.js, Nuxt.js, Tailwind CSS, Pinia, Vuex"],
   ["Backend", "Node.js, NestJS, FastAPI, Laravel, REST APIs, Prisma"],
-  ["AI & Machine Learning", "LangGraph, LangChain, RAG, OpenAI API, Claude API, Prompt Engineering, PyTorch, Hugging Face, Transformers"],
+  ["AI & Machine Learning", "LangGraph, LangChain, RAG, OpenAI API, Claude API, prompt engineering, PyTorch, Hugging Face, Transformers"],
   ["Data & Search", "PostgreSQL, MySQL, Redis, Supabase, Pinecone, pgvector, DynamoDB"],
   ["Automation & DevOps", "n8n, Docker, Git, GitHub Actions, Jenkins, RabbitMQ"],
-  ["Web Optimization", "SEO, GEO, SSR, JSON-LD, Web Accessibility"],
+  ["Web Optimization", "SEO, GEO, SSR, JSON-LD, web accessibility"],
 ] as const;
 
 export const englishProjects = [
   {
     title: "Rewatch — AI-Powered Video Intelligence",
     period: "2026",
-    role: "AI & Backend Developer · BUILDERTHON Finalist",
-    overview: "An AI-powered learning platform that enables users to search video content through natural language and retrieve relevant video segments.",
+    role: "AI & Backend Developer · Fast Builderthon Finalist",
+    overview: "An AI-powered learning platform that enables natural-language search across video content and retrieval of relevant video segments.",
     bullets: [
-      "Built a pipeline for transcription, RAG retrieval, and AI answers linked to original video timestamps.",
-      "Built and deployed the MVP with a cross-functional team in 96 hours and advanced to the finals.",
+      "Built video transcription, semantic retrieval, and AI answers linked to source timestamps.",
+      "Delivered a finalist MVP within 96 hours with a cross-functional team.",
     ],
   },
   {
@@ -73,7 +73,7 @@ export const englishProjects = [
     role: "AI & Backend Developer · Public Data Application",
     overview: "An interactive learning platform combining public cultural datasets with generative AI to simulate historical decisions and explore regional heritage.",
     bullets: [
-      "Developed data preprocessing and RAG retrieval pipelines using public historical and cultural datasets.",
+      "Built data preprocessing and RAG pipelines using public historical and cultural datasets.",
       "Implemented AI-driven scenario generation and validation workflows for interactive historical simulations.",
     ],
   },
@@ -100,9 +100,9 @@ export function formatEnglishResumeDate(date: string) {
 }
 
 export const englishAward = {
-  title: "BUILDERTHON 2026 — Special Award",
+  title: "2026 Fast Builderthon — Special Award",
   role: "Fast Campus | AI & Backend Developer",
-  detail: "Developed One Thing!, an AI-powered project coaching service featuring personalized roadmaps, search, and recommendations. Delivered a functional MVP within 18 hours and received a Special Award.",
+  detail: "Co-developed One Thing!, an AI-powered project coaching service featuring personalized roadmaps, search, and recommendations. Our team delivered a functional MVP within 18 hours and received a Special Award.",
 } as const;
 
 export const englishInternationalExperience = [
@@ -110,12 +110,12 @@ export const englishInternationalExperience = [
     title: "CTK USA — WMS & Fulfillment Support",
     period: "Apr 2023",
     location: "United States",
-    detail: "One-month assignment supporting WMS and fulfillment, troubleshooting, and coordinating U.S. and Korean teams.",
+    detail: "Supported warehouse management system (WMS) and fulfillment operations during a one-month overseas assignment, troubleshooting system issues and coordinating with U.S. and Korean teams.",
   },
   {
     title: "Cosmopack Asia 2023",
     period: "Nov 2023",
     location: "Hong Kong",
-    detail: "Demoed CTKCLIP for global partners, answered technical questions, and supported on-site IT.",
+    detail: "Demonstrated CTKCLIP to international business partners, addressed technical inquiries, and provided on-site IT support.",
   },
 ] as const;

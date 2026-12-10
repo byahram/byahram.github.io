@@ -70,7 +70,7 @@ function EnglishExperiencePage({ pageNumber }: { pageNumber: number }) {
         <p>Software Engineer</p>
         <div className="resume-links">
           <a href={githubProfileUrl}>GitHub</a>
-          <a href="/portfolio/">Portfolio Website</a>
+          <a href="https://byahram.github.io/">Portfolio Website</a>
         </div>
       </header>
 
