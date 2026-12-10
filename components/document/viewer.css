@@ -63,3 +63,35 @@
   .document-workspace { display: block; }
   .document-sidebar-toggle, .document-workspace > aside { display: none; }
 }
+
+.portfolio-toolbar-actions { justify-self: end; display: flex; align-items: center; }
+.document-export button:disabled { opacity: .4; cursor: default; }
+
+.document-export-options,
+.document-export-error {
+  position: fixed;
+  inset: 60px 8px auto auto;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: .875rem;
+}
+
+.document-export-options button {
+  display: block;
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 4px;
+  text-align: start;
+  cursor: pointer;
+}
+
+.document-export-options button:hover { background: color-mix(in srgb, var(--ink) 8%, var(--paper)); }
+.document-export-error { max-width: 260px; padding: 8px; }
+
+@media (max-width: 600px), (hover: none) and (pointer: coarse) {
+  .document-export, .document-export-options { display: none; }
+}

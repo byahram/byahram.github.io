@@ -3,7 +3,7 @@
 import { useContext, useEffect, useId, useState } from "react";
 import { DocumentSidebarContext, DocumentViewer } from "@/components/document/document-viewer";
 import { ResumeExperiencePage, ResumeQualificationsPage } from "./resume-document";
-import { resumePageTitles, type ResumeLanguage } from "./resume-language";
+import { resumePdfFilename, resumePageTitles, type ResumeLanguage } from "./resume-language";
 
 const languageKey = "byahram-resume-language";
 const languages = [{ id: "ko", label: "Korean (KO)" }, { id: "en", label: "English (EN)" }] as const;
@@ -71,7 +71,7 @@ export function ResumeWorkspace({ className }: { className: string }) {
   }
 
   return (
-    <DocumentViewer title="Resume" className={className} total={resumePages.length} documentKey={language}
+    <DocumentViewer title="Resume" className={className} total={resumePages.length} documentKey={language} exportFilename={resumePdfFilename(language)}
       sidebar={<ResumeSidebar language={language} onChange={changeLanguage} />}>
       {resumePages.map((Page, index) => <Page key={index} pageNumber={index + 1} language={language} />)}
     </DocumentViewer>

@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { ThemeToggle } from "@/app/theme-toggle";
+import { DocumentExport } from "./document-export";
 import "./viewer.css";
+import "./print.css";
 import "./workspace.css";
 import { createContext, useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
@@ -51,7 +53,7 @@ function ToolbarInput({ label, value, decimal = false, disabled = false, onApply
   );
 }
 
-export function DocumentViewer({ children, className, title, total, pageIds, sidebar, documentKey }: {
+export function DocumentViewer({ children, className, title, total, pageIds, sidebar, documentKey, exportFilename }: {
   children: ReactNode;
   className?: string;
   title: string;
@@ -59,6 +61,7 @@ export function DocumentViewer({ children, className, title, total, pageIds, sid
   pageIds?: readonly string[];
   sidebar?: ReactNode;
   documentKey?: string;
+  exportFilename: string;
 }) {
   const sidebarId = useId();
   const [sidebarOpen, setSidebarOpen] = useState(true);
@@ -81,7 +84,7 @@ export function DocumentViewer({ children, className, title, total, pageIds, sid
     if (!container || !controls) return;
     const mobile = matchMedia(mobileQuery);
     function measure() {
-      if (!container || !controls) return;
+      if (!container || !controls || matchMedia("print").matches) return;
       const { paddingLeft, paddingRight, paddingTop, paddingBottom } = getComputedStyle(container);
       setDimensions({
         mobile: mobile.matches,
@@ -224,7 +227,10 @@ export function DocumentViewer({ children, className, title, total, pageIds, sid
             </svg>
           </button>
         </div>
-        <ThemeToggle />
+        <div className="portfolio-toolbar-actions">
+          <DocumentExport filename={exportFilename} total={total} current={Math.min(current, total)} viewport={viewport} />
+          <ThemeToggle />
+        </div>
       </div>
       <div className={sidebar ? "document-workspace" : undefined}>
         {sidebarOpen && sidebar && (
@@ -232,7 +238,7 @@ export function DocumentViewer({ children, className, title, total, pageIds, sid
             {sidebar}
           </DocumentSidebarContext.Provider>
         )}
-        <div className="portfolio-scroll" ref={viewport} tabIndex={0} role="region" aria-label={`A4 ${title.toLowerCase()} pages`}>
+        <div className="portfolio-scroll" ref={viewport} data-export-filename={exportFilename} tabIndex={0} role="region" aria-label={`A4 ${title.toLowerCase()} pages`}>
           {total ? (
             <div className="portfolio-sheets" style={{ "--portfolio-scale": scale } as CSSProperties}>{children}</div>
           ) : <p className="document-empty" role="status">No pages selected. Use the Pages sidebar on desktop to select pages.</p>}

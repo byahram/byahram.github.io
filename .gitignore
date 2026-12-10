@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Keep local and test PDF output private. Only approved publication files may be tracked.
+*.pdf
+!/public/documents/ahramkim_portfolio.pdf
+!/public/documents/ahramkim_resume-ko.pdf
+!/public/documents/ahramkim_resume-en.pdf

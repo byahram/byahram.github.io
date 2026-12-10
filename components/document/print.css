@@ -1,0 +1,49 @@
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  html:root:has(.portfolio-viewer),
+  body:has(.portfolio-viewer) {
+    display: block;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    color-scheme: only light;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  body:has(> .portfolio-viewer) > :not(.portfolio-viewer),
+  .portfolio-viewer .portfolio-toolbar,
+  .portfolio-viewer .pages-sidebar,
+  .portfolio-viewer .document-empty,
+  .portfolio-viewer .a4-page[data-print-excluded] {
+    display: none !important;
+  }
+
+  .portfolio-viewer,
+  .portfolio-viewer .document-workspace,
+  .portfolio-viewer .portfolio-scroll,
+  .portfolio-viewer .portfolio-sheets {
+    display: block;
+    width: auto;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    background: transparent;
+  }
+
+  .portfolio-viewer .portfolio-sheets > .a4-page {
+    break-inside: avoid;
+    box-shadow: none;
+    zoom: 1;
+  }
+
+  .portfolio-sheets > .a4-page:not([data-print-excluded]) ~ .a4-page:not([data-print-excluded]) {
+    break-before: page;
+  }
+}

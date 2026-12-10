@@ -67,6 +67,7 @@ export function PortfolioWorkspace({ className }: { className: string }) {
   return (
     <DocumentViewer
       title="Portfolio"
+      exportFilename="Ahram-Kim-Portfolio.pdf"
       className={className}
       total={outputPageIds.length}
       pageIds={outputPageIds}
