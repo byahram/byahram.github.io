@@ -50,4 +50,8 @@ Workspace는 `noindex`를 적용한 공개 경로이며, URL을 아는 사람은
 
 Phase 07에서 Legacy를 비공개로 백업하고 별도 경로에서 복원 검증을 마쳤습니다. 기존 로컬 Legacy 디렉터리를 정리했으며, 이 프로젝트는 Legacy 없이 설치·실행·빌드할 수 있습니다.
 
-[프로젝트 기획 및 로드맵](docs/planning.md)
+## 문서 디자인 시스템
+
+Phase 08-1에서 Portfolio와 Resume의 디자인 방향, 유지 기준, 전체 페이지 구성과 검증 원칙을 확정했습니다. 페이지별 수정은 Phase 08-2 승인 이후 진행합니다.
+
+[문서 디자인 시스템](docs/design-system.md) · [프로젝트 기획 및 로드맵](docs/planning.md)

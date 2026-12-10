@@ -34,3 +34,6 @@ Admin, Dashboard, 별도 Profile, Settings, Export History, 별도 Builder 경�
 - **Phase 06** · 공개 PDF Main 및 Workspace 구성
 - **Phase 06-1** · Workspace 직접 접근 및 단일 Pages 빌드
 - **Phase 07** · Legacy 비공개 백업, 복원 검증 및 로컬 정리 완료
+- **Phase 08-0** · Portfolio 및 국문·영문 Resume 디자인·콘텐츠 감사 완료
+- **Phase 08-1** · [Portfolio 및 Resume 디자인 시스템](design-system.md) 확정
+- **Phase 08-2** · 승인 후 페이지별 콘텐츠 및 레이아웃 개선
