@@ -54,3 +54,12 @@
   .portfolio-toolbar-title, .portfolio-toolbar-divider, .portfolio-zoom, .portfolio-fit-icon { display: none; }
   .portfolio-scroll { padding: 16px; }
 }
+
+.document-workspace { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; }
+.document-workspace > .portfolio-scroll { grid-column: 2; }
+.document-empty { display: grid; min-height: max(160px, calc(100dvh - 104px)); place-items: center; text-align: center; }
+
+@media (max-width: 600px), (hover: none) and (pointer: coarse) {
+  .document-workspace { display: block; }
+  .document-sidebar-toggle, .document-workspace > aside { display: none; }
+}

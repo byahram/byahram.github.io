@@ -26,8 +26,8 @@ const chapters = {
   personal: [3, "Personal Projects"],
 } as const;
 
-export function PageRenderer({ definition }: { definition: (typeof portfolioPages)[number] }) {
-  const { id, title, section, type, defaultOrder: pageNumber } = definition;
+export function PageRenderer({ definition, pageNumber = definition.defaultOrder }: { definition: (typeof portfolioPages)[number]; pageNumber?: number }) {
+  const { id, title, section, type } = definition;
   const pageProps = { pageId: id, pageNumber };
   if (section === "cover" || section === "closing") {
     return <PortfolioCover {...pageProps} title={section === "closing" ? closing.title : title}

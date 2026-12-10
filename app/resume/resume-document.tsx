@@ -9,6 +9,7 @@ import { gec } from "@/data/projects/personal/gec";
 import { janggun } from "@/data/projects/personal/janggun";
 import { mindlog } from "@/data/projects/personal/mindlog";
 import { skills } from "@/data/skills";
+import { englishExperience, englishProjects, resumePageTitles, type ResumeLanguage } from "./resume-language";
 
 const additionalResponsibilities: Readonly<Record<string, readonly string[]>> = {
   Triup: [
@@ -49,51 +50,55 @@ function Entry({ title, period, children }: { title: string; period?: string; ch
   );
 }
 
-function ResumeSheet({ pageNumber, label, children }: { pageNumber: number; label: string; children: ReactNode }) {
+function ResumeSheet({ pageNumber, language, children }: { pageNumber: number; language: ResumeLanguage; children: ReactNode }) {
   return (
-    <article className="a4-page resume-page" aria-label={label} lang="ko" data-page-number={pageNumber}>
+    <article className="a4-page resume-page" aria-label={resumePageTitles[language][pageNumber - 1]} lang={language} data-page-number={pageNumber}>
       {children}
-      <footer className="resume-page-number" aria-label={`Page ${pageNumber}`}>{pageNumber}</footer>
+      <footer className="resume-page-number" aria-label={language === "ko" ? `${pageNumber}페이지` : `Page ${pageNumber}`}>{pageNumber}</footer>
     </article>
   );
 }
 
-export function ResumeExperiencePage({ pageNumber }: { pageNumber: number }) {
+export function ResumeExperiencePage({ pageNumber, language }: { pageNumber: number; language: ResumeLanguage }) {
+  const korean = language === "ko";
   return (
-    <ResumeSheet pageNumber={pageNumber} label="Professional Experience">
-      <header className="resume-intro" lang="en">
-        <h1 id="resume-name">{profile.englishName}</h1>
-        <p>{primaryProfile.role}</p>
+    <ResumeSheet pageNumber={pageNumber} language={language}>
+      <header className="resume-intro">
+        <h1 id="resume-name">{korean ? profile.koreanName : profile.englishName}</h1>
+        <p>{korean ? "프론트엔드 기반 풀스택 개발자" : primaryProfile.role}</p>
         <div className="resume-links">
           <a href={githubProfileUrl}>GitHub</a>
-          <a href="/portfolio/">Portfolio Website</a>
+          <a href="/portfolio/">{korean ? "포트폴리오" : "Portfolio Website"}</a>
         </div>
       </header>
 
       <section aria-labelledby="resume-summary">
-        <h2 id="resume-summary" lang="en">Professional Summary</h2>
-        <p>{primaryProfile.summary[0]}</p>
+        <h2 id="resume-summary">{korean ? "프로필" : "Professional Summary"}</h2>
+        <p>{korean ? primaryProfile.summary[0] : "Full-stack developer with a frontend background and experience in backend and AI services. Built SPA and SSR applications with Vue.js and Nuxt.js and develops full-stack services with Next.js, NestJS, and Python FastAPI."}</p>
       </section>
 
       <section aria-labelledby="resume-experience">
-        <h2 id="resume-experience" lang="en">Experience</h2>
-        {experience.map(({ company, period, employment, team, focus, responsibilities }) => (
-          <Entry key={company} title={company} period={period}>
-            <p>{[employment, team, focus].filter(Boolean).join(" · ")}</p>
-            <ul>
-              {responsibilities.map(({ description }) => <li key={description}>{description}</li>)}
-              {additionalResponsibilities[company]?.map((description) => <li key={description}>{description}</li>)}
-            </ul>
-          </Entry>
-        ))}
+        <h2 id="resume-experience">{korean ? "실무 경력" : "Experience"}</h2>
+        {experience.map(({ company, period, employment, team, focus, responsibilities }) => {
+          const english = englishExperience[company as keyof typeof englishExperience];
+          const original = responsibilities.map(({ description }) => description);
+          const bullets = !korean && english ? english.bullets : [...original, ...(additionalResponsibilities[company] ?? [])];
+          const role = !korean && english ? english.role : [employment === "Freelance" ? "프리랜서" : "정규직", team, focus].filter(Boolean).join(" · ");
+          return (
+            <Entry key={company} title={company} period={period}>
+              <p>{role}</p>
+              <ul>{bullets.map((text) => <li key={text}>{text}</li>)}</ul>
+            </Entry>
+          );
+        })}
       </section>
 
-      <section aria-labelledby="resume-skills" lang="en">
-        <h2 id="resume-skills">Skills</h2>
+      <section aria-labelledby="resume-skills">
+        <h2 id="resume-skills">{korean ? "기술" : "Skills"}</h2>
         <dl className="resume-skills">
-          {skillGroups.map(([label, technologies]) => (
+          {skillGroups.map(([label, technologies], index) => (
             <div key={label}>
-              <dt>{label}</dt>
+              <dt>{korean ? ["언어", "프론트엔드", "백엔드", "AI 연동", "데이터베이스", "DevOps 및 도구"][index] : label}</dt>
               <dd>{technologies.join(", ")}</dd>
             </div>
           ))}
@@ -103,48 +108,52 @@ export function ResumeExperiencePage({ pageNumber }: { pageNumber: number }) {
   );
 }
 
-export function ResumeQualificationsPage({ pageNumber }: { pageNumber: number }) {
+export function ResumeQualificationsPage({ pageNumber, language }: { pageNumber: number; language: ResumeLanguage }) {
+  const korean = language === "ko";
   return (
-    <ResumeSheet pageNumber={pageNumber} label="Projects & Qualifications">
-      <header className="resume-continuation" lang="en">
-        <strong>{profile.englishName}</strong>
-        <span>Resume</span>
+    <ResumeSheet pageNumber={pageNumber} language={language}>
+      <header className="resume-continuation">
+        <strong>{korean ? profile.koreanName : profile.englishName}</strong>
+        <span>{korean ? "이력서" : "Resume"}</span>
       </header>
 
       <section aria-labelledby="resume-projects">
-        <h2 id="resume-projects" lang="en">Selected Projects</h2>
-        {projects.map(({ id, title, subtitle, period, techStack, responsibilities }) => (
-          <Entry key={id} title={title} period={period}>
-            <p>{subtitle} · {techStack?.join(", ")}</p>
-            <ul>{responsibilities.map(({ text }) => <li key={text}>{text}</li>)}</ul>
-          </Entry>
-        ))}
+        <h2 id="resume-projects">{korean ? "대표 프로젝트" : "Selected Projects"}</h2>
+        {projects.map(({ id, title, subtitle, period, techStack, responsibilities }) => {
+          const english = !korean ? englishProjects[id as keyof typeof englishProjects] : undefined;
+          return (
+            <Entry key={id} title={english?.title ?? title} period={period}>
+              <p>{english?.subtitle ?? subtitle} · {techStack?.join(", ")}</p>
+              <ul>{(english?.bullets ?? responsibilities.map(({ text }) => text)).map((text) => <li key={text}>{text}</li>)}</ul>
+            </Entry>
+          );
+        })}
       </section>
 
       <section aria-labelledby="resume-education">
-        <h2 id="resume-education" lang="en">Education</h2>
-        {academicEducation.map(({ title, period, detail }) => (
-          <Entry key={title} title={title} period={period}><p>{detail}</p></Entry>
+        <h2 id="resume-education">{korean ? "학력 및 교육" : "Education"}</h2>
+        {academicEducation.map(({ title, period, detail }, index) => (
+          <Entry key={title} title={title} period={period}><p>{korean ? ["컴퓨터과학 학사 졸업", detail][index] : [detail, "Accounting coursework before transfer"][index]}</p></Entry>
         ))}
-        {aiEducation.map(({ title, period, focus, detail }) => (
-          <Entry key={title} title={title} period={period}><p>{focus} · {detail}</p></Entry>
+        {aiEducation.map(({ title, period, focus, detail }, index) => (
+          <Entry key={title} title={title} period={period}><p>{focus} · {korean ? detail : ["Studied NLP with Transformer, BERT, and GPT and collaborated on AI projects.", "Studied Python, CNNs, RNNs, and TensorFlow."][index]}</p></Entry>
         ))}
       </section>
 
       <section aria-labelledby="resume-certifications">
-        <h2 id="resume-certifications" lang="en">Certifications</h2>
+        <h2 id="resume-certifications">{korean ? "자격증" : "Certifications"}</h2>
         <p>{certifications.map(({ title, date }) => `${title} (${date})`).join(" · ")}</p>
       </section>
 
       <section aria-labelledby="resume-activities">
-        <h2 id="resume-activities" lang="en">Activities &amp; Awards</h2>
+        <h2 id="resume-activities">{korean ? "대외활동 및 수상" : "Activities & Awards"}</h2>
         {globalActivities.map((activity) => (
           <Entry key={activity.title} title={activity.title} period={activity.date}>
-            {"detail" in activity && <p>{activity.detail}</p>}
+            {"detail" in activity && <p>{korean ? activity.detail : "Provided Java learning support and mentoring."}</p>}
           </Entry>
         ))}
         <Entry title={builderthonAward.title} period={builderthonAward.date}>
-          <p>{builderthonAward.detail}</p>
+          <p>{korean ? builderthonAward.detail : "Developed an AI-powered media analysis MVP."}</p>
         </Entry>
       </section>
     </ResumeSheet>

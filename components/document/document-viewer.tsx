@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { ThemeToggle } from "@/app/theme-toggle";
 import "./viewer.css";
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import "./workspace.css";
+import { createContext, useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
 const paperWidth = 210 * 96 / 25.4;
 const paperHeight = 297 * 96 / 25.4;
@@ -11,10 +12,17 @@ const mobileQuery = "(max-width: 600px), (hover: none) and (pointer: coarse)";
 const minZoom = .25;
 const maxZoom = 2;
 
-function ToolbarInput({ label, value, decimal = false, onApply }: {
+export const DocumentSidebarContext = createContext<{
+  current: number;
+  goTo: (page: number) => void;
+  panelId: string;
+} | null>(null);
+
+function ToolbarInput({ label, value, decimal = false, disabled = false, onApply }: {
   label: string;
   value: string;
   decimal?: boolean;
+  disabled?: boolean;
   onApply: (value: string) => void;
 }) {
   const [draft, setDraft] = useState<string | null>(null);
@@ -24,6 +32,7 @@ function ToolbarInput({ label, value, decimal = false, onApply }: {
       className="portfolio-input"
       aria-label={label}
       title={label}
+      disabled={disabled}
       inputMode={decimal ? "decimal" : "numeric"}
       value={draft ?? value}
       onFocus={(event) => event.currentTarget.select()}
@@ -42,7 +51,17 @@ function ToolbarInput({ label, value, decimal = false, onApply }: {
   );
 }
 
-export function DocumentViewer({ children, className, title, total }: { children: ReactNode; className?: string; title: string; total: number }) {
+export function DocumentViewer({ children, className, title, total, pageIds, sidebar, documentKey }: {
+  children: ReactNode;
+  className?: string;
+  title: string;
+  total: number;
+  pageIds?: readonly string[];
+  sidebar?: ReactNode;
+  documentKey?: string;
+}) {
+  const sidebarId = useId();
+  const [sidebarOpen, setSidebarOpen] = useState(true);
   const viewport = useRef<HTMLDivElement>(null);
   const toolbar = useRef<HTMLDivElement>(null);
   const [dimensions, setDimensions] = useState({ mobile: false, width: paperWidth, height: paperHeight });
@@ -52,7 +71,7 @@ export function DocumentViewer({ children, className, title, total }: { children
   const fitWidth = dimensions.width / paperWidth;
   const scale = dimensions.mobile || zoom === "width" ? fitWidth :
     zoom === "height" ? Math.min(fitWidth, dimensions.height / paperHeight) : zoom;
-  const previousScale = useRef(scale);
+  const previousLayout = useRef({ scale, pageIds, documentKey });
   const fitLabel = zoom === "width" ? "Fit width active. Switch to fit height" :
     zoom === "height" ? "Fit height active. Switch to fit width" : "Fit width";
 
@@ -117,7 +136,7 @@ export function DocumentViewer({ children, className, title, total }: { children
     };
   }, [scale]);
 
-  function goTo(page: number) {
+  const goTo = useCallback((page: number) => {
     const container = viewport.current;
     const target = container?.querySelector(`[data-page-number="${page}"]`);
     if (!container || !target) return;
@@ -125,13 +144,26 @@ export function DocumentViewer({ children, className, title, total }: { children
     window.scrollTo({ top: window.scrollY + target.getBoundingClientRect().top - inset });
     requestedScroll.current = window.scrollY;
     setCurrent(page);
-  }
+  }, []);
 
   useLayoutEffect(() => {
-    if (previousScale.current === scale) return;
-    previousScale.current = scale;
-    goTo(current);
-  }, [current, scale]);
+    const previous = previousLayout.current;
+    previousLayout.current = { scale, pageIds, documentKey };
+    if (previous.documentKey !== documentKey) {
+      goTo(1);
+      return;
+    }
+    const reordered = previous.pageIds?.length !== pageIds?.length ||
+      previous.pageIds?.some((id, index) => id !== pageIds?.[index]);
+    if (previous.scale === scale && !reordered) return;
+    if (!total) {
+      requestedScroll.current = null;
+      return;
+    }
+    const previousId = previous.pageIds?.[current - 1];
+    const position = previousId && pageIds ? pageIds.indexOf(previousId) + 1 : 0;
+    goTo(position || Math.min(current, total));
+  }, [current, documentKey, goTo, pageIds, scale, total]);
 
   function applyPage(value: string) {
     const page = Number(value);
@@ -158,11 +190,20 @@ export function DocumentViewer({ children, className, title, total }: { children
               <path d="M9 21v-7h6v7" />
             </svg>
           </Link>
+          {sidebar && (
+            <button className="header-icon document-sidebar-toggle" type="button" aria-expanded={sidebarOpen}
+              aria-controls={sidebarOpen ? sidebarId : undefined} aria-label="Toggle pages sidebar" title="Toggle pages sidebar"
+              onClick={() => setSidebarOpen((open) => !open)}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2" /><path d="M9 5v14" />
+              </svg>
+            </button>
+          )}
           <span className="portfolio-toolbar-title">{title}</span>
         </div>
         <div className="portfolio-toolbar-controls">
           <div className="portfolio-controls" role="group" aria-label="Page navigation">
-            <ToolbarInput label="Current page" value={String(current)} onApply={applyPage} />
+            <ToolbarInput label="Current page" value={String(Math.min(current, total))} disabled={!total} onApply={applyPage} />
             <span>/ {total}</span>
           </div>
           <span className="portfolio-toolbar-divider" aria-hidden="true" />
@@ -185,8 +226,17 @@ export function DocumentViewer({ children, className, title, total }: { children
         </div>
         <ThemeToggle />
       </div>
-      <div className="portfolio-scroll" ref={viewport} tabIndex={0} role="region" aria-label={`A4 ${title.toLowerCase()} pages`}>
-        <div className="portfolio-sheets" style={{ "--portfolio-scale": scale } as CSSProperties}>{children}</div>
+      <div className={sidebar ? "document-workspace" : undefined}>
+        {sidebarOpen && sidebar && (
+          <DocumentSidebarContext.Provider value={{ current: Math.min(current, total), goTo, panelId: sidebarId }}>
+            {sidebar}
+          </DocumentSidebarContext.Provider>
+        )}
+        <div className="portfolio-scroll" ref={viewport} tabIndex={0} role="region" aria-label={`A4 ${title.toLowerCase()} pages`}>
+          {total ? (
+            <div className="portfolio-sheets" style={{ "--portfolio-scale": scale } as CSSProperties}>{children}</div>
+          ) : <p className="document-empty" role="status">No pages selected. Use the Pages sidebar on desktop to select pages.</p>}
+        </div>
       </div>
     </main>
   );
