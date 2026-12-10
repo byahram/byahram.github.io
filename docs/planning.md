@@ -21,7 +21,7 @@ Ahram Kim의 개인 사이트는 Main에서 공개 PDF 열람을 제공하고 Wo
 
 Next.js App Router, TypeScript, Tailwind CSS와 React 기본 상태를 사용한다. GitHub Pages에 맞춰 정적 빌드를 생성한다. 웹 UI는 흑백·중립 회색, Geist 중심의 타이포그래피, 충분한 여백을 사용하며 모바일과 Light/Dark를 지원한다. 문서 디자인은 Legacy에서 필요한 요소만 선별한다.
 
-Admin, Dashboard, 별도 Profile, Settings, Export History, 별도 Builder 경로, 프리셋, 설정 JSON, 내보내기 기록, CMS, 인증, 데이터베이스와 서버 API는 범위에서 제외한다. Legacy 저장소는 참고용으로 보존한다.
+Admin, Dashboard, 별도 Profile, Settings, Export History, 별도 Builder 경로, 프리셋, 설정 JSON, 내보내기 기록, CMS, 인증, 데이터베이스와 서버 API는 범위에서 제외한다. Phase 07에서 Legacy 이력과 자료를 비공개 백업하고 복원을 검증한 뒤 기존 로컬 디렉터리를 정리했다. 현재 프로젝트의 실행과 빌드는 Legacy에 의존하지 않는다.
 
 ## 로드맵
 
@@ -33,3 +33,4 @@ Admin, Dashboard, 별도 Profile, Settings, Export History, 별도 Builder 경�
 - **Phase 05** · 공통 A4 PDF 저장
 - **Phase 06** · 공개 PDF Main 및 Workspace 구성
 - **Phase 06-1** · Workspace 직접 접근 및 단일 Pages 빌드
+- **Phase 07** · Legacy 비공개 백업, 복원 검증 및 로컬 정리 완료

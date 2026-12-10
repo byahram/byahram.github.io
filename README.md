@@ -46,4 +46,8 @@ python3 -m http.server --directory out 3000
 
 Workspace는 `noindex`를 적용한 공개 경로이며, URL을 아는 사람은 인증 없이 접근할 수 있습니다. `noindex`는 검색 색인 지시이며 접근 제어와 별개입니다. 배포된 Workspace의 JavaScript와 데이터, 공개 저장소의 소스도 열람할 수 있습니다. 비공개 Legacy 자료, 고객 식별 정보, 내부 시스템 자료, 개인용 PDF는 저장소와 배포 산출물에 넣지 않습니다.
 
+## Legacy 정리
+
+Phase 07에서 Legacy를 비공개로 백업하고 별도 경로에서 복원 검증을 마쳤습니다. 기존 로컬 Legacy 디렉터리를 정리했으며, 이 프로젝트는 Legacy 없이 설치·실행·빌드할 수 있습니다.
+
 [프로젝트 기획 및 로드맵](docs/planning.md)
