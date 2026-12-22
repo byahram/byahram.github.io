@@ -1,6 +1,6 @@
 # byahram 프로젝트 기획
 
-Ahram Kim의 개인 사이트는 Main에서 공개 PDF 열람을 제공하고 Workspace는 같은 사이트에서 URL 직접 접근으로 제공한다.
+Ahram Kim의 개인 사이트는 Main에서 Introduction, Expertise, 공개 영문 Resume PDF와 Portfolio Online을 제공한다. Career와 Full Portfolio 섹션은 구현을 보존하고 노출을 보류한다. Resume와 Portfolio Workspace는 독립 경로에서 제공한다.
 
 | 경로 | 최종 용도 |
 | --- | --- |

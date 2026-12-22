@@ -1,12 +1,10 @@
 # byahram
 
-Ahram Kim의 개인 포트폴리오 웹사이트입니다. Main은 로컬에서도 배포 환경과 동일하게 Portfolio 및 국문·영문 Resume PDF를 제공합니다.
-
-Main 배경은 라이트 모드에서 흰색, 다크 모드에서 `#0a0a0a`입니다. Portfolio 툴바와 Resume 툴바에서 변경한 테마는 Main에도 적용됩니다. 공통 컨테이너의 최대 너비는 1024px이고, 좌우 여백은 데스크톱 32px, 모바일 20px입니다.
+Main은 Introduction과 Expertise로 구성된 개인 홈페이지입니다. 소개에서 영문 Resume PDF와 Portfolio Online을 열 수 있으며, Main과 Workspace는 브라우저 테마 설정을 공유합니다.
 
 ## 공개 사이트
 
-공개 Main의 Portfolio와 Resume KO/EN은 브라우저 기본 PDF 뷰어에서 문서를 엽니다. 승인된 파일이 아직 없는 항목은 비활성화됩니다.
+Main의 영문 Resume PDF 링크는 브라우저 기본 PDF 뷰어에서 문서를 엽니다. 아래 표는 승인된 문서의 등록 경로를 정리합니다.
 
 | 문서 | 등록 파일 | 공개 URL |
 | --- | --- | --- |
@@ -33,7 +31,7 @@ npm ci
 npm run dev
 ```
 
-Main에는 Workspace 링크를 표시하지 않습니다. 브라우저 주소창에 `http://localhost:3000/portfolio` 또는 `http://localhost:3000/resume`을 직접 입력합니다. 배포 후에는 `https://byahram.github.io/portfolio` 및 `https://byahram.github.io/resume`을 같은 방식으로 열 수 있습니다.
+Main의 Portfolio Online 링크로 이동하거나 브라우저 주소창에 `http://localhost:3000/portfolio` 또는 `http://localhost:3000/resume`을 직접 입력합니다. 배포 후에는 `https://byahram.github.io/portfolio` 및 `https://byahram.github.io/resume`을 같은 방식으로 열 수 있습니다.
 
 ## 정적 빌드 및 배포
 
@@ -42,7 +40,7 @@ npm run build
 python3 -m http.server --directory out 3000
 ```
 
-`out/`에는 Main, Workspace 두 경로, 승인된 PDF가 포함됩니다. GitHub Pages에서 **Settings → Pages → Source → GitHub Actions**를 선택한 뒤 수동 **Deploy static site to GitHub Pages** 워크플로를 실행하면 `out/`만 업로드됩니다.
+`out/`에는 Main, Workspace 두 경로와 승인된 PDF가 포함됩니다. GitHub Pages에서 **Settings → Pages → Source → GitHub Actions**를 선택한 뒤 수동 **Deploy static site to GitHub Pages** 워크플로를 실행하면 `out/`만 업로드됩니다.
 
 Workspace는 `noindex`를 적용한 공개 경로이며, URL을 아는 사람은 인증 없이 접근할 수 있습니다. `noindex`는 검색 색인 지시이며 접근 제어와 별개입니다. 배포된 Workspace의 JavaScript와 데이터, 공개 저장소의 소스도 열람할 수 있습니다. 비공개 Legacy 자료, 고객 식별 정보, 내부 시스템 자료, 개인용 PDF는 저장소와 배포 산출물에 넣지 않습니다.
 
