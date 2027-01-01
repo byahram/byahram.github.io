@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { A4Page } from './A4Page'
@@ -10,7 +11,12 @@ const a4Width = 210 * 96 / 25.4
 const minZoom = 0.2
 const maxZoom = 2
 
-export function DocumentViewer({ title, pages }: { title: string; pages: readonly DocumentPage[] }) {
+export function DocumentViewer({ title, pages, sidebarOptions, showContents = true }: {
+  title: string
+  pages: readonly DocumentPage[]
+  sidebarOptions?: ReactNode
+  showContents?: boolean
+}) {
   const paper = useRef<HTMLDivElement>(null)
   const initialFragment = useRef(location.hash)
   const [fit, setFit] = useState(1)
@@ -36,7 +42,7 @@ export function DocumentViewer({ title, pages }: { title: string; pages: readonl
 
   useEffect(() => {
     const region = paper.current
-    if (!region) return
+    if (!region || !showContents) return
     const sheets = Array.from(region.querySelectorAll<HTMLElement>('.document-sheet'))
     let frame = 0
     function update() {
@@ -61,11 +67,11 @@ export function DocumentViewer({ title, pages }: { title: string; pages: readonl
       observer.disconnect()
       cancelAnimationFrame(frame)
     }
-  }, [pages])
+  }, [pages, showContents])
 
   return (
     <main className="document-viewer">
-      <DocumentSidebar title={title} pages={pages} active={active} />
+      <DocumentSidebar title={title} pages={pages} active={active} options={sidebarOptions} showContents={showContents} />
       {hasPages && (
         <>
           <DocumentToolbar scale={scale} min={minZoom} max={maxZoom}

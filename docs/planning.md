@@ -81,4 +81,15 @@ Phase 06에서 `npm run pdf:resume`, `npm run pdf:portfolio`, `npm run pdf:all`�
 
 검정 종이, 20mm 여백, Playfair Display와 Noto Sans KR 서체, 원본 표지 문구와 연도(2026)를 보존했다. 두 서체와 SIL OFL 1.1 라이선스는 `public/fonts/`에서 제공한다. 별도 이미지 자산이 없는 텍스트 표지이며 웹 인터페이스는 기존 Light Cool Gray와 공통 글꼴을 사용한다.
 
-다음 단계는 Phase 04의 이력서 콘텐츠 및 레이아웃 구현이다.
+## Phase 04 기존 Resume 본문 이전
+
+독립 `/resume/`에 국문 **경력 및 기술 → 프로젝트 및 자격**, 영문 **Professional Experience → Projects & Qualifications** 순서로 본문 2장을 연결했다. 국문이 기본이며, 영문에서 기존 Frontend · Backend · AI와 AI · Data · Automation을 선택할 수 있다. 선택은 현재 화면에 적용하며 원본 Workspace의 저장·내보내기 로직은 이전 범위에서 제외했다.
+
+기존 문서의 15mm 여백, 본문 10.5pt, 국문 Serif와 Noto Sans KR, 영문 Georgia 제목과 Arial 본문 조합을 유지했다. 공통 A4Page가 페이지 크기, 페이지 번호, 넘침 검사를 담당한다. Portfolio의 Resume 표지는 섹션 구분 페이지로 유지한다.
+
+영문 개인 이메일과 mailto 링크, 사내 도구를 직접 언급한 경력 문장(영문 Focus별 1개)은 공개 승인 전까지 제외했다. 화면에 쓰이던 데이터만 선별했으며 이미지나 PDF를 추가하지 않았다. 다음 단계는 Phase 05 포트폴리오 본문 이전이다.
+
+
+### Phase 04-1 Resume 사이드바
+
+언어는 네이티브 라디오를 사용하는 Segmented Control로 선택한다. 영문 Focus는 키보드 조작을 유지하는 네이티브 Select를 사용한다. Resume 사이드바에는 문서 설정, 구분선과 실제 페이지 수(`A4 · 2 Pages`)가 표시된다. Portfolio는 공통 사이드바에서 Contents와 활성 목차를 계속 표시한다.

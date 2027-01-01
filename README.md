@@ -2,7 +2,7 @@
 
 김아람(Ahram Kim)의 개인 웹사이트이자 저장소 `byahram.github.io`의 프로젝트입니다. 이력서와 포트폴리오는 공통 A4 문서 뷰어에서 열람할 수 있습니다.
 
-**Phase 03-1 — Legacy Document Migration**을 완료했습니다. 포트폴리오 경로의 공통 A4 뷰어는 Portfolio·Resume·Career Projects·Personal Projects·Thank You 순서로 5장을 표시합니다. 이력서 경로는 본문 구현 전까지 문서 0장으로 유지합니다. 포트폴리오에서는 브라우저 인쇄를 사용할 수 있으며 PDF 다운로드는 승인된 파일이 등록되는 단계에서 활성화합니다.
+**Phase 04 — Resume Migration**을 완료했습니다. 이력서는 국문과 영문 두 Focus를 제공하며 선택한 문서는 A4 2장입니다. Resume 사이드바는 언어·Focus와 페이지 수를 표시하며, Portfolio 사이드바에서는 목차로 페이지를 이동할 수 있습니다. 포트폴리오는 Phase 03-1에서 이전한 Portfolio·Resume·Career Projects·Personal Projects·Thank You 표지 5장을 유지합니다. 브라우저 인쇄를 사용할 수 있으며 PDF 다운로드는 승인된 파일이 등록되는 단계에서 활성화합니다.
 
 | 경로 | 용도 |
 | --- | --- |

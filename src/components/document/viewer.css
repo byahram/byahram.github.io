@@ -1,4 +1,13 @@
+@font-face {
+  font-family: "Noto Sans KR";
+  src: url("/fonts/noto-sans-kr.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 .document-viewer {
+  --document-control-background: #e5e7eb;
+  --document-control-border: #d1d5db;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -20,6 +29,16 @@
   font-size: 0.8125rem;
 }
 
+.document-sidebar .back-link:hover { background: var(--document-control-background); }
+
+.document-sidebar-label {
+  color: var(--color-muted);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .document-byline, .document-size {
   color: var(--color-muted);
   font-size: 0.8125rem;
@@ -36,7 +55,6 @@
   justify-content: space-between;
   min-height: 44px;
   cursor: pointer;
-  font-weight: 600;
 }
 .document-contents summary::-webkit-details-marker { display: none; }
 .document-contents[open] summary svg { rotate: 180deg; }
@@ -52,7 +70,7 @@
   font-size: 0.875rem;
   color: var(--color-muted);
 }
-.document-contents a:hover, .document-contents a[aria-current] { background: #ebeae6; color: var(--color-ink); }
+.document-contents a:hover, .document-contents a[aria-current] { background: var(--document-control-background); color: var(--color-ink); }
 .document-contents a[aria-current] { font-weight: 650; }
 
 .document-toolbar {
@@ -115,7 +133,7 @@
 }
 .a4-bounds { overflow: hidden; }
 .a4-content { min-height: 100%; display: flow-root; position: relative; }
-.a4-content h2 { font-size: 26pt; line-height: 1.2; font-weight: 600; margin-bottom: 4mm; }
+.a4-content > h2 { font-size: 26pt; line-height: 1.2; font-weight: 600; margin-bottom: 4mm; }
 .a4-number { color: var(--color-muted); font-size: 9pt; }
 .a4-number { text-align: right; }
 .a4-warning { padding-block: 4px; font-size: 0.8125rem; }
