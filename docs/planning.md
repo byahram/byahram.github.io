@@ -87,9 +87,23 @@ Phase 06에서 `npm run pdf:resume`, `npm run pdf:portfolio`, `npm run pdf:all`�
 
 기존 문서의 15mm 여백, 본문 10.5pt, 국문 Serif와 Noto Sans KR, 영문 Georgia 제목과 Arial 본문 조합을 유지했다. 공통 A4Page가 페이지 크기, 페이지 번호, 넘침 검사를 담당한다. Portfolio의 Resume 표지는 섹션 구분 페이지로 유지한다.
 
-영문 개인 이메일과 mailto 링크, 사내 도구를 직접 언급한 경력 문장(영문 Focus별 1개)은 공개 승인 전까지 제외했다. 화면에 쓰이던 데이터만 선별했으며 이미지나 PDF를 추가하지 않았다. 다음 단계는 Phase 05 포트폴리오 본문 이전이다.
+영문 개인 이메일과 mailto 링크, 사내 도구를 직접 언급한 경력 문장(영문 Focus별 1개)은 공개 승인 전까지 제외했다. 화면에 쓰이던 데이터만 선별했으며 이미지나 PDF를 추가하지 않았다. 다음 단계에서 Portfolio 본문을 이전했다.
 
 
 ### Phase 04-1 Resume 사이드바
 
 언어는 네이티브 라디오를 사용하는 Segmented Control로 선택한다. 영문 Focus는 키보드 조작을 유지하는 네이티브 Select를 사용한다. Resume 사이드바에는 문서 설정, 구분선과 실제 페이지 수(`A4 · 2 Pages`)가 표시된다. Portfolio는 공통 사이드바에서 Contents와 활성 목차를 계속 표시한다.
+
+
+## Phase 05 기존 Portfolio 본문 이전
+
+원본 작업 트리의 페이지 레지스트리와 정적 렌더링을 기준으로 27장을 구성했다. 기존 검정 표지 5장 사이에 Portfolio 내부 Resume 본문 4장, Career Projects 본문 13장, Personal Projects 본문 5장을 추가했다. 공통 A4Page에서 본문 사방 20mm 여백, Noto Sans KR, 챕터 헤더와 오른쪽 하단 번호를 유지한다. Portfolio 목차는 Resume, Career Projects, Personal Projects로 나뉘며 각 페이지의 실제 출력 번호를 표시한다.
+
+경력 프로젝트 11장은 원본의 공개 승인 대기 문구를 유지한다. CTKCLIP의 정량 지표 3종은 공개 범위가 확인될 때까지 값을 넣지 않는다. 원본의 프로필 사진, CTKCLIP 화면, Builderthon 화면 자리표시자와 텍스트 기반 도식을 재사용했으며 새 이미지나 기존 PDF를 등록하지 않았다. 320px에서 CTKCLIP 결과 페이지의 축소 렌더링이 하단을 침범하지 않도록 해당 페이지의 세로 간격을 소폭 줄였다.
+
+다음 단계는 Phase 06 PDF 출력 검증이다. 원본 저장소의 미커밋 소스, Git 백업 브랜치 및 stash, 기존 PDF와 내보내기 구현은 원본 보존 여부를 결정할 때 별도로 검토한다.
+
+
+### Phase 05-1 Portfolio 목차
+
+최상위 다섯 표지 링크는 문서 순서를 따른다. Resume, Career Projects, Personal Projects는 표지 링크와 개별 펼침 버튼을 제공하며, 초기에는 모두 접혀 있고 한 번에 하나만 열린다. 여러 페이지로 이어지는 프로젝트는 목차에서 한 항목으로 묶고 실제 시작 페이지 번호를 표시한다. 스크롤에 따른 활성 표시는 펼침 상태를 바꾸지 않는다. 화면 높이보다 목차가 길면 사이드바 고정을 풀어 브라우저 스크롤로 끝까지 접근할 수 있게 한다. 독립 Resume의 목차 미표시 정책은 유지한다.

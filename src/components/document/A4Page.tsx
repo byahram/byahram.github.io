@@ -5,7 +5,10 @@ export type DocumentPage = {
   id: string
   title: string
   content: ReactNode
-  variant?: 'cover' | 'resume'
+  contentsGroup?: string
+  tocLabel?: string
+  tocPageId?: string
+  variant?: 'cover' | 'resume' | 'portfolio'
   lang?: 'ko' | 'en'
   position?: 'software' | 'ai'
 }
@@ -36,7 +39,7 @@ export function A4Page({ page, number }: { page: DocumentPage; number: number })
         data-page-number={number} data-position={page.position} lang={page.lang}>
         <div className="a4-bounds" ref={bounds}>
           <div className="a4-content" ref={content}>
-            {!isCover && !isResume && <h2 id={`${page.id}-title`}>{page.title}</h2>}
+            {!page.variant && <h2 id={`${page.id}-title`}>{page.title}</h2>}
             {page.content}
           </div>
         </div>

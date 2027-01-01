@@ -1,0 +1,371 @@
+@scope (.a4-page[data-variant="portfolio"]) {
+  :scope {
+    --doc-grid-gutter: 7mm;
+    --doc-cover-background: #000;
+    --doc-paper: #fff;
+    --doc-secondary: #666;
+    --doc-divider: #e5e5e5;
+    --doc-card-border: #ddd;
+    --doc-surface: #f5f5f5;
+    --doc-name-size: 18pt;
+    --doc-page-title: 22pt;
+    --doc-section-title: 14pt;
+    --doc-item-title: 11pt;
+    --doc-metadata: 9pt;
+    --doc-chapter-label: 8pt;
+    --doc-caption: 8.5pt;
+    --doc-footer: 8pt;
+    --doc-semibold: 600;
+    --doc-bold: 700;
+    --doc-heading-leading: 1.2;
+    --doc-label-gap: 3mm;
+    --doc-title-gap: 8mm;
+    --doc-section-gap: 9mm;
+    --doc-card-padding: 4.5mm;
+    --doc-about-gap: 8mm;
+    --doc-row-padding: 3mm;
+    --doc-list-gap: 2mm;
+    padding: 20mm;
+    gap: var(--doc-footer-gap);
+    background: var(--doc-paper);
+    color: #111;
+    font: 400 10.5pt/1.6 "Noto Sans KR", sans-serif;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    --doc-footer-gap: 5mm;
+  }
+
+  .page-header {
+    margin-bottom: var(--doc-title-gap);
+  }
+
+  .page-header-meta {
+    display: flex;
+    align-items: baseline;
+    border-bottom: 0.5pt solid var(--doc-cover-background);
+    padding-bottom: var(--doc-list-gap);
+    font-size: var(--doc-chapter-label);
+    color: var(--doc-secondary);
+    letter-spacing: 0.04em;
+  }
+
+  .page-header h2 {
+    margin-top: var(--doc-label-gap);
+    font-size: var(--doc-page-title);
+    font-weight: var(--doc-bold);
+    line-height: var(--doc-heading-leading);
+  }
+
+  .a4-number {
+    flex-shrink: 0;
+    border-top: 1px solid var(--doc-divider);
+    padding-top: 3mm;
+    text-align: right;
+    font-family: inherit;
+    font-size: var(--doc-footer);
+    color: var(--doc-secondary);
+  }
+
+  .chapter-label {
+    font-size: var(--doc-chapter-label);
+    color: var(--doc-secondary);
+  }
+
+  .metadata {
+    font-size: var(--doc-metadata);
+    color: var(--doc-secondary);
+  }
+
+  .section-title {
+    margin-bottom: var(--doc-row-padding);
+  }
+
+  .section-title h3 {
+    font-size: var(--doc-section-title);
+    font-weight: var(--doc-semibold);
+    line-height: var(--doc-heading-leading);
+  }
+
+  .section-title .metadata,
+  .page-header .metadata {
+    margin-top: 2mm;
+  }
+
+  .tech-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1mm 4mm;
+    list-style: none;
+  }
+
+  .tech-stack li {
+    max-width: 100%;
+  }
+
+  .image-placeholder {
+    display: grid;
+    place-items: center;
+    padding: 3mm;
+    background: var(--doc-surface);
+    color: var(--doc-secondary);
+    font-size: var(--doc-caption);
+    text-align: center;
+  }
+
+  .image-caption {
+    margin-top: 2mm;
+    color: var(--doc-secondary);
+    font-size: var(--doc-caption);
+  }
+
+  .resume-sections {
+    display: grid;
+    gap: var(--doc-section-gap);
+  }
+
+  .resume-two-columns,
+  .about-intro,
+  .resume-row {
+    display: grid;
+    gap: var(--doc-grid-gutter);
+  }
+
+  .resume-two-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-intro,
+  .resume-work-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: var(--doc-grid-gutter);
+  }
+
+  .about-intro {
+    gap: var(--doc-about-gap);
+    padding-bottom: var(--doc-section-gap);
+    border-bottom: 1px solid var(--doc-divider);
+  }
+
+  .about-copy {
+    padding-top: var(--doc-list-gap);
+  }
+
+  .about-profile {
+    margin-bottom: var(--doc-card-padding);
+  }
+
+  .profile-name {
+    font-size: var(--doc-name-size);
+    font-weight: var(--doc-semibold);
+    line-height: var(--doc-heading-leading);
+    margin-bottom: var(--doc-list-gap);
+  }
+
+  .resume-summary p + p {
+    margin-top: var(--doc-row-padding);
+  }
+
+  .resume-entries {
+    display: grid;
+    gap: var(--doc-card-padding);
+  }
+
+  .resume-item-title {
+    font-size: var(--doc-item-title);
+    font-weight: var(--doc-semibold);
+    line-height: var(--doc-heading-leading);
+  }
+
+  .resume-bullets {
+    display: grid;
+    gap: var(--doc-list-gap);
+    padding-inline-start: 4mm;
+    list-style: disc;
+  }
+
+  .document-card {
+    padding: var(--doc-card-padding);
+    border: 1px solid var(--doc-card-border);
+    background: var(--doc-paper);
+  }
+
+  .document-card-award {
+    background: var(--doc-surface);
+  }
+
+  .competency-heading {
+    display: flex;
+    align-items: baseline;
+    gap: var(--doc-list-gap);
+    margin-bottom: var(--doc-list-gap);
+  }
+
+  .competency-number {
+    font-variant-numeric: tabular-nums;
+    font-size: var(--doc-caption);
+  }
+
+  .resume-row {
+    grid-template-columns: minmax(0, 28fr) minmax(0, 72fr);
+    padding-block: var(--doc-row-padding);
+    border-top: 1px solid var(--doc-divider);
+  }
+
+  .skill-row {
+    padding-block: calc(var(--doc-row-padding) / 2);
+  }
+
+  .skill-row .tech-stack {
+    display: block;
+    min-width: 0;
+  }
+
+  .skill-row .tech-stack li {
+    display: inline;
+  }
+
+  .tech-stack-separator {
+    color: var(--doc-secondary);
+  }
+
+  .skill-row .tech-stack-separator {
+    margin-inline: 0.12em;
+  }
+
+  .resume-row:last-child {
+    border-bottom: 1px solid var(--doc-divider);
+  }
+
+  .resume-experience {
+    padding-block: calc(var(--doc-card-padding) + 2mm);
+  }
+
+  .resume-experience + .resume-experience {
+    border-top: 1px solid var(--doc-divider);
+  }
+
+  .resume-work-focus,
+  .resume-work-stack {
+    margin-top: var(--doc-row-padding);
+  }
+
+  .resume-work-stack {
+    color: var(--doc-secondary);
+  }
+
+  .resume-competition-list {
+    margin-top: var(--doc-card-padding);
+  }
+
+  .project-sections {
+    display: grid;
+    gap: var(--doc-section-gap);
+  }
+
+  .project-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: var(--doc-grid-gutter);
+  }
+
+  .project-intro,
+  .project-decision {
+    border-top: 1px solid var(--doc-divider);
+    padding-top: var(--doc-row-padding);
+  }
+
+  .project-metadata,
+  .project-entries {
+    display: grid;
+    align-content: start;
+    gap: var(--doc-row-padding);
+  }
+
+  .project-metadata dd {
+    font-weight: var(--doc-semibold);
+  }
+
+  .project-workflow {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: var(--doc-grid-gutter);
+  }
+
+  .project-workflow li {
+    position: relative;
+    display: grid;
+    align-content: center;
+    min-height: 16mm;
+    padding: var(--doc-row-padding);
+    border: 1px solid var(--doc-card-border);
+    text-align: center;
+  }
+
+  .project-workflow li + li::before {
+    content: "→";
+    position: absolute;
+    top: 50%;
+    right: 100%;
+    width: var(--doc-grid-gutter);
+    transform: translateY(-50%);
+    color: var(--doc-secondary);
+  }
+
+  .ctk-project .project-intro section > p + p { margin-top: var(--doc-list-gap); }
+
+  .ctk-three-columns,
+  .ctk-gallery,
+  .ctk-cases,
+  .ctk-findings {
+    display: grid;
+    gap: var(--doc-grid-gutter);
+  }
+
+  .ctk-three-columns,
+  .ctk-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ctk-cases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ctk-findings { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .ctk-project { gap: var(--doc-card-padding); }
+  .ctk-project[data-project-view="results"] { gap: 1mm; }
+  .ctk-project[data-project-view="results"] .ctk-cases { row-gap: var(--doc-list-gap); }
+  .ctk-cases { row-gap: var(--doc-row-padding); }
+
+  .ctk-flow {
+    margin-top: var(--doc-row-padding);
+    padding-top: var(--doc-row-padding);
+    border-top: 1px solid var(--doc-divider);
+    font-size: var(--doc-metadata);
+  }
+
+  .ctk-flow p {
+    display: grid;
+    grid-template-columns: 31mm minmax(0, 1fr);
+    gap: var(--doc-list-gap);
+  }
+
+  .ctk-case-steps {
+    display: grid;
+  }
+
+  .ctk-case-steps dt {
+    display: inline;
+    margin-right: var(--doc-list-gap);
+    font-size: var(--doc-metadata);
+    font-weight: var(--doc-semibold);
+  }
+
+  .ctk-case-steps dd { display: inline; }
+
+  .ctk-metric {
+    margin-top: var(--doc-list-gap);
+    font-size: var(--doc-name-size);
+    font-weight: var(--doc-bold);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .ctk-links { display: flex; gap: var(--doc-grid-gutter); }
+  .ctk-links a { text-decoration: underline; text-underline-offset: .18em; }
+}

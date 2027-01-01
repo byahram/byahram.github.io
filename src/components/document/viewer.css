@@ -44,34 +44,64 @@
   font-size: 0.8125rem;
 }
 
-.document-byline span, .document-size, .document-contents a span:last-child, .document-toolbar output, .a4-number {
+.document-byline span, .document-size, .document-contents-number, .document-toolbar output, .a4-number {
   font-family: var(--font-mono);
 }
 
-.document-contents { margin-block: 15px 12px; }
-.document-contents summary {
-  display: flex;
+.document-contents { margin-block: 16px 12px; }
+.document-contents > .document-sidebar-label { margin-bottom: 5px; }
+
+.document-contents-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 28px;
   align-items: center;
-  justify-content: space-between;
-  min-height: 44px;
-  cursor: pointer;
 }
-.document-contents summary::-webkit-details-marker { display: none; }
-.document-contents[open] summary svg { rotate: 180deg; }
 
 .document-contents a {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  padding-inline: 10px;
+  gap: 6px;
+  min-width: 0;
+  min-height: 32px;
+  padding-inline: 6px;
   border-radius: 5px;
-  font-size: 0.875rem;
-  color: var(--color-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-ink);
 }
-.document-contents a:hover, .document-contents a[aria-current] { background: var(--document-control-background); color: var(--color-ink); }
+
+.document-contents-text {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.document-contents-number {
+  flex: 0 0 2ch;
+  text-align: right;
+  color: var(--color-muted);
+  font-size: 0.6875rem;
+}
+
+.document-contents-children { margin-inline-start: 10px; }
+.document-contents-children a { min-height: 28px; font-size: 0.75rem; font-weight: 400; }
+.document-contents a:hover,
+.document-contents a[aria-current],
+.document-contents a[data-active-section],
+.document-contents button:hover { background: var(--document-control-background); }
 .document-contents a[aria-current] { font-weight: 650; }
+
+.document-contents button {
+  display: grid;
+  width: 28px;
+  height: 32px;
+  place-items: center;
+  border-radius: 5px;
+  color: var(--color-muted);
+  cursor: pointer;
+}
 
 .document-toolbar {
   position: sticky;
@@ -147,6 +177,7 @@
     padding: 32px 20px 48px;
   }
   .document-sidebar { grid-area: sidebar; position: sticky; top: 24px; align-self: start; }
+  .document-sidebar[data-contents-fits="false"] { position: static; }
   .document-paper { grid-area: paper; }
   .document-toolbar { grid-area: toolbar; top: 24px; align-self: start; justify-self: start; flex-direction: column; }
   .document-download-note { max-width: none; margin-bottom: 6px; }
