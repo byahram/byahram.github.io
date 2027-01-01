@@ -25,8 +25,10 @@ export function Resume() {
     content: <Body language={language} position={position} />,
   }))
 
+  const pdfFile = language === 'ko' ? 'resume-ko.pdf' : `resume-en-${position}.pdf`
+
   return (
-    <DocumentViewer title="Resume" pages={pages} showContents={false} sidebarOptions={
+    <DocumentViewer title="Resume" pages={pages} pdfFile={pdfFile} showContents={false} sidebarOptions={
       <div className="resume-options">
         <fieldset>
           <legend className="document-sidebar-label" lang="en">Language</legend>

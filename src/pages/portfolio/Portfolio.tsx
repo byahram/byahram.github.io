@@ -81,5 +81,5 @@ const pages: DocumentPage[] = portfolioDefinitions.map((definition) => {
 })
 
 export function Portfolio() {
-  return <DocumentViewer title="Portfolio" pages={pages} />
+  return <DocumentViewer title="Portfolio" pages={pages} pdfFile="portfolio.pdf" />
 }

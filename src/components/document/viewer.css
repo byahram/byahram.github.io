@@ -44,7 +44,7 @@
   font-size: 0.8125rem;
 }
 
-.document-byline span, .document-size, .document-contents-number, .document-toolbar output, .a4-number {
+.document-byline span, .document-size, .document-contents-number, .a4-number {
   font-family: var(--font-mono);
 }
 
@@ -108,26 +108,31 @@
   z-index: 1;
   top: 0;
   display: flex;
-  align-items: center;
-  gap: 4px;
+  justify-content: flex-end;
   background: var(--color-archive-background);
-  padding-block: 5px;
+  padding-block: 4px;
 }
 
-.document-toolbar button {
+.document-export {
   display: grid;
-  flex: 0 0 44px;
+  justify-items: center;
+  gap: 4px;
+  color: var(--color-ink);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.document-export-icon {
+  display: grid;
   width: 44px;
   height: 44px;
   place-items: center;
   border-radius: 8px;
-  cursor: pointer;
+  background: var(--color-ink);
+  color: var(--color-paper);
 }
-.document-toolbar button:hover:not(:disabled) { background: #ebeae6; }
-.document-toolbar button:disabled { cursor: default; color: var(--color-muted); }
-.document-toolbar .document-download:disabled { background: var(--color-ink); color: var(--color-paper); opacity: 0.68; }
-.document-toolbar output { color: var(--color-muted); font-size: 0.75rem; text-align: center; min-width: 4ch; }
-.document-download-note { font-size: 0.6875rem; color: var(--color-muted); line-height: 1.15; max-width: 6ch; word-break: keep-all; }
+
 .document-viewer :is(button, summary, [role="region"]):focus-visible {
   outline: 2px solid var(--color-ink);
   outline-offset: 2px;
@@ -135,17 +140,14 @@
 
 .document-paper {
   min-width: 0;
-  overflow-x: auto;
   padding: 4px 4px 16px;
 }
 .document-stack {
   display: grid;
   justify-items: center;
-  width: max-content;
-  min-width: 100%;
   gap: 32px;
 }
-.document-sheet { scroll-margin-top: 66px; }
+.document-sheet { scroll-margin-top: 74px; }
 .a4-page {
   box-sizing: border-box;
   display: grid;
@@ -179,8 +181,7 @@
   .document-sidebar { grid-area: sidebar; position: sticky; top: 24px; align-self: start; }
   .document-sidebar[data-contents-fits="false"] { position: static; }
   .document-paper { grid-area: paper; }
-  .document-toolbar { grid-area: toolbar; top: 24px; align-self: start; justify-self: start; flex-direction: column; }
-  .document-download-note { max-width: none; margin-bottom: 6px; }
+  .document-toolbar { grid-area: toolbar; top: 24px; align-self: start; justify-self: start; }
   .document-sheet { scroll-margin-top: 24px; }
 }
 
@@ -199,5 +200,5 @@
   }
   .document-sidebar, .document-toolbar, .a4-warning { display: none; }
   .document-sheet + .document-sheet { break-before: page; }
-  .a4-page { zoom: 1; box-shadow: none; break-inside: avoid; }
+  .a4-page { zoom: 1; box-shadow: none; break-inside: avoid; print-color-adjust: exact; }
 }
