@@ -36,3 +36,9 @@ npm run preview
 - `npm run pdf` — 기존 `dist/`의 웹 빌드를 다시 PDF로 내보냅니다. 문서 소스를 변경했다면 `npm run build`를 사용합니다.
 
 현재 프로젝트는 React, Vite, TypeScript 기반입니다. 요구사항, 실제 설치 버전, 디자인 기준, MPA 및 PDF 설계와 단계별 완료 조건은 [프로젝트 기획서](docs/planning.md)에서 확인할 수 있습니다.
+
+## GitHub Pages 수동 배포
+
+배포 승인 후 저장소의 **Settings → Pages → Build and deployment → Source**에서 **GitHub Actions**를 선택합니다. 워크플로가 기본 브랜치 `master`에 올라간 뒤 **Actions → Deploy to GitHub Pages → Run workflow**에서 `master`를 선택해 실행합니다. 배포할 콘텐츠의 공개 승인 여부는 실행할 커밋의 `document-publication.json`에서 확인합니다.
+
+워크플로는 Node.js 24, `npm ci`, Playwright Chromium 설치, 린트와 빌드, 공개 설정에 맞는 산출물 검사를 거쳐 `dist/`를 배포합니다. 두 문서를 모두 공개하면 PDF 4종이 포함됩니다. 현재 설정에서는 메인과 문서 경로의 홈 이동용 HTML만 제공하며 PDF는 생성하지 않습니다. [GitHub Pages 공식 안내](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)

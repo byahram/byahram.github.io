@@ -1,0 +1,87 @@
+name: Deploy to GitHub Pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build website and public PDFs
+        run: npm run build
+
+      - name: Verify publication artifacts
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict'
+          import { readdir, readFile } from 'node:fs/promises'
+          import publication from './document-publication.json' with { type: 'json' }
+
+          const expected = [
+            ...(publication.resume ? ['resume-ko.pdf', 'resume-en-software.pdf', 'resume-en-ai.pdf'] : []),
+            ...(publication.portfolio ? ['portfolio.pdf'] : []),
+          ].sort()
+          const actual = (await readdir('dist/pdf').catch(error => {
+            if (error.code !== 'ENOENT') throw error
+            return []
+          })).sort()
+          assert.deepEqual(actual, expected, 'Unexpected PDFs for the current publication settings')
+          await readFile('dist/index.html')
+          for (const [route, visible] of Object.entries(publication)) {
+            const html = await readFile(`dist/${route}/index.html`, 'utf8')
+            assert.equal(html.includes('http-equiv="refresh" content="0; url=/"'), !visible, `Invalid route: ${route}`)
+          }
+          NODE
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - name: Upload dist
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
