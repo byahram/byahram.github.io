@@ -1,8 +1,13 @@
 import { ArrowUpRight, FileText, FolderOpen } from 'lucide-react'
 import { createRoot } from 'react-dom/client'
+import documentPublication from '../../document-publication.json'
 import '../styles.css'
 
 const year = new Date().getFullYear()
+const documents = [
+  { route: 'resume', label: 'Resume', icon: FileText, className: 'document-link document-link-primary' },
+  { route: 'portfolio', label: 'Portfolio', icon: FolderOpen, className: 'document-link' },
+] as const
 
 createRoot(document.getElementById('root')!).render(
   <div className="archive">
@@ -12,16 +17,17 @@ createRoot(document.getElementById('root')!).render(
         <p className="archive-year">{year}</p>
 
         <nav className="archive-actions" aria-label="Documents">
-          <a className="document-link document-link-primary" href="/resume/">
-            <FileText aria-hidden="true" size={18} />
-            Resume
-            <ArrowUpRight className="document-link-arrow" aria-hidden="true" size={14} />
-          </a>
-          <a className="document-link" href="/portfolio/">
-            <FolderOpen aria-hidden="true" size={18} />
-            Portfolio
-            <ArrowUpRight className="document-link-arrow" aria-hidden="true" size={14} />
-          </a>
+          {documents.map(({ route, label, icon: Icon, className }) => {
+            const contents = <>
+              <Icon aria-hidden="true" size={18} />
+              {label}
+              <ArrowUpRight className="document-link-arrow" aria-hidden="true" size={14} />
+            </>
+
+            return import.meta.env.DEV || documentPublication[route]
+              ? <a key={route} className={className} href={`/${route}/`}>{contents}</a>
+              : <button key={route} className={className} type="button" disabled>{contents}</button>
+          })}
         </nav>
 
         <a className="archive-github" href="https://github.com/byahram" aria-label="GitHub" title="GitHub">

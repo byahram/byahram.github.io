@@ -1,8 +1,9 @@
 import process from 'node:process'
-import { access, mkdir, stat, writeFile } from 'node:fs/promises'
+import { access, mkdir, rm, stat, writeFile } from 'node:fs/promises'
 import { resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
+import documentPublication from '../document-publication.json' with { type: 'json' }
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url))
 const pdfDirectory = resolve(dist, 'pdf')
@@ -99,7 +100,18 @@ function verifyPdf(bytes, expected) {
 }
 
 async function exportDocuments() {
-  for (const route of new Set(documents.map(({ route }) => route))) {
+  const publicDocuments = documents.filter(({ route }) => documentPublication[route])
+
+  for (const { filename, route } of documents) {
+    if (!documentPublication[route]) await rm(resolve(pdfDirectory, filename), { force: true })
+  }
+
+  if (publicDocuments.length === 0) {
+    console.log('No public documents. PDF generation skipped.')
+    return
+  }
+
+  for (const route of new Set(publicDocuments.map(({ route }) => route))) {
     try {
       await access(resolve(dist, route, 'index.html'))
     } catch (error) {
@@ -109,7 +121,7 @@ async function exportDocuments() {
   const browser = await chromium.launch()
   try {
     const output = []
-    for (const document of documents) {
+    for (const document of publicDocuments) {
       const page = await browser.newPage({ viewport: { width: 1440, height: 1200 } })
       const errors = []
       page.on('pageerror', (error) => errors.push(error.message))

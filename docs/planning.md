@@ -21,7 +21,7 @@ Vite 및 React 플러그인은 Node `^20.19.0 || >=22.12.0`, ESLint는 `^20.19.0
 
 ## 구조와 라우팅
 
-- `index.html`, `resume/index.html`, `portfolio/index.html`을 Vite MPA의 진입점으로 등록한다. 빌드 결과는 각각 `dist/index.html`, `dist/resume/index.html`, `dist/portfolio/index.html`이다. GitHub Pages 사용자 사이트의 루트 경로를 기준으로 하고 링크는 일반 앵커를 사용한다. 직접 접근과 새로고침은 정적 서버와 배포 환경에서 모두 검증한다.
+- `index.html`은 항상 Vite MPA 진입점이다. `resume/index.html`과 `portfolio/index.html`은 개발 환경에서 사용할 수 있으며, 공개 빌드에서는 공개 설정이 true인 문서만 진입점으로 등록한다. 빌드 결과는 각각 `dist/index.html`, `dist/resume/index.html`, `dist/portfolio/index.html`이다. GitHub Pages 사용자 사이트의 루트 경로를 기준으로 하고 링크는 일반 앵커를 사용한다. 직접 접근과 새로고침은 정적 서버와 배포 환경에서 모두 검증한다.
 - `src/pages/`에 문서별 진입점과 화면을 두고, `src/components/document/`에 공통 Viewer, A4Page, 목차와 Toolbar를 둔다. 문서별 실제 콘텐츠가 들어오는 시점에 `src/data/`에서 데이터와 표시를 분리한다.
 - 색·폰트·공통 스타일은 `src/styles.css`에, 뷰어와 인쇄 CSS는 `src/components/document/viewer.css`에 둔다. 승인된 정적 자원은 `public/fonts/`, `public/images/`, `public/pdf/`에 둔다. PDF 생성은 `scripts/`, Pages 워크플로는 `.github/workflows/`에 실제 구현 시 추가한다.
 
@@ -118,3 +118,12 @@ Phase 06-2에서 **빌드 시 Playwright 생성**을 채택했다. `npm run buil
 ### Phase 05-1 Portfolio 목차
 
 최상위 다섯 표지 링크는 문서 순서를 따른다. Resume, Career Projects, Personal Projects는 표지 링크와 개별 펼침 버튼을 제공하며, 초기에는 모두 접혀 있고 한 번에 하나만 열린다. 여러 페이지로 이어지는 프로젝트는 목차에서 한 항목으로 묶고 실제 시작 페이지 번호를 표시한다. 스크롤에 따른 활성 표시는 펼침 상태를 바꾸지 않는다. 화면 높이보다 목차가 길면 사이드바 고정을 풀어 브라우저 스크롤로 끝까지 접근할 수 있게 한다. 독립 Resume의 목차 미표시 정책은 유지한다.
+
+
+## Phase 07-1 임시 공개 제한
+
+루트의 `document-publication.json`에서 `resume`, `portfolio`를 각각 관리한다. 현재 두 값은 모두 `false`다. 홈에서는 비공개 문서 버튼을 비활성화하고, GitHub 링크는 계속 제공한다. 개발 서버(`npm run dev`)에서는 플래그와 관계없이 두 문서 경로에서 콘텐츠를 열고 수정할 수 있다.
+
+Vite는 비공개 문서의 독립 진입점을 빌드 그래프에서 빼고 `dist/resume/index.html`, `dist/portfolio/index.html`에는 해당하는 경로에만 홈으로 이동하는 HTML을 생성한다. 슬래시 없는 경로도 정적 서버의 디렉터리 인덱스 경로를 거치며, 쿼리가 있어도 홈 경로로 이동한다. PDF 스크립트는 공개된 문서만 출력하며 둘 다 비공개면 Chromium을 시작하지 않는다. 공개값을 바꾼 뒤 `npm run build`로 전체 산출물을 다시 생성한다.
+
+공개 산출물에서 제외하는 설정이다. 소스·Git 이력의 공개 범위와 이전 운영 배포는 별도로 검토한다.

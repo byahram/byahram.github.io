@@ -10,6 +10,12 @@
 | `/resume/` | 이력서 뷰어 |
 | `/portfolio/` | 포트폴리오 뷰어 |
 
+## 임시 공개 제한
+
+[document-publication.json](document-publication.json)의 `resume`과 `portfolio`를 각각 설정합니다. 현재 둘 다 `false`입니다. `true`로 변경하고 다시 빌드하면 해당 문서 버튼, 문서 경로, PDF가 독립적으로 복원됩니다.
+
+공개 빌드에는 비공개 문서의 본문과 JavaScript 번들, PDF를 포함하지 않습니다. 비공개 경로는 정적 HTML에서 `/`로 이동하며 홈의 문서 버튼은 비활성입니다. `npm run dev`에서는 플래그와 관계없이 `/resume/`와 `/portfolio/`에 접근할 수 있습니다. 이 설정은 새 배포 산출물에 적용됩니다. 공개 Git 저장소의 소스 및 이력, 이전 배포에는 별도 검토가 필요합니다.
+
 ## 로컬 실행
 
 Node.js 24 LTS를 사용합니다.
@@ -22,10 +28,10 @@ npm run build
 npm run preview
 ```
 
-**Phase 06 — PDF Export**까지 구현했습니다. Export PDF는 현재 선택한 이력서(국문 또는 영문 Focus별)나 포트폴리오 전체를 다운로드합니다. PDF는 HTML 문서와 같은 콘텐츠로 빌드 시 생성하며, 인쇄창 없이 다운로드합니다.
+**Phase 06 — PDF Export**까지 구현했습니다. 공개된 문서에서 Export PDF는 현재 선택한 이력서(국문 또는 영문 Focus별)나 포트폴리오 전체를 다운로드합니다. PDF는 HTML 문서와 같은 콘텐츠로 빌드 시 생성하며, 인쇄창 없이 다운로드합니다.
 
 - `npx playwright install chromium` — PDF 빌드 환경에 Chromium을 준비합니다.
-- `npm run build` — 웹 빌드와 PDF 생성을 실행합니다. PDF는 Git에서 제외된 `dist/pdf/`에 생성합니다.
+- `npm run build` — 웹 빌드와 공개 문서의 PDF 생성을 실행합니다. 공개 문서가 없으면 PDF 생성과 Chromium 실행을 건너뜁니다. PDF는 Git에서 제외된 `dist/pdf/`에 생성합니다.
 - `npm run build:web` — PDF 없이 웹만 빌드합니다. 웹 전용 빌드와 개발 서버에서는 Export PDF가 비활성입니다.
 - `npm run pdf` — 기존 `dist/`의 웹 빌드를 다시 PDF로 내보냅니다. 문서 소스를 변경했다면 `npm run build`를 사용합니다.
 

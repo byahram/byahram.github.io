@@ -109,9 +109,11 @@
     font-weight: 500;
   }
 
-  .document-link:hover { background: #ebeae6; }
+  .document-link[href]:hover { background: #ebeae6; }
   .document-link-primary { background: var(--color-ink); color: var(--color-paper); border-color: var(--color-ink); }
-  .document-link-primary:hover { background: #3c3c38; }
+  .document-link-primary[href]:hover { background: #3c3c38; }
+  .document-link:disabled { cursor: not-allowed; color: var(--color-muted); }
+  .document-link-primary:disabled { background: #4b4b4b; border-color: #4b4b4b; color: var(--color-paper); }
 
   .archive-github, .back-link {
     display: inline-flex;
