@@ -17,9 +17,11 @@ export function DocumentViewer({ title, pages }: { title: string; pages: readonl
   const [manualScale, setManualScale] = useState<number>()
   const [active, setActive] = useState(pages[0]?.id ?? '')
   const scale = manualScale ?? fit
+  const hasPages = pages.length > 0
 
   useEffect(() => {
-    const region = paper.current!
+    const region = paper.current
+    if (!region) return
     const observer = new ResizeObserver(([entry]) => {
       setFit(Math.min(1, entry.contentRect.width / a4Width))
       if (initialFragment.current) {
@@ -30,10 +32,12 @@ export function DocumentViewer({ title, pages }: { title: string; pages: readonl
     })
     observer.observe(region)
     return () => observer.disconnect()
-  }, [])
+  }, [hasPages])
 
   useEffect(() => {
-    const sheets = Array.from(paper.current!.querySelectorAll<HTMLElement>('.document-sheet'))
+    const region = paper.current
+    if (!region) return
+    const sheets = Array.from(region.querySelectorAll<HTMLElement>('.document-sheet'))
     let frame = 0
     function update() {
       frame = 0
@@ -49,7 +53,7 @@ export function DocumentViewer({ title, pages }: { title: string; pages: readonl
     window.addEventListener('scroll', schedule, { passive: true })
     window.addEventListener('resize', schedule)
     const observer = new ResizeObserver(schedule)
-    if (paper.current) observer.observe(paper.current)
+    observer.observe(region)
     schedule()
     return () => {
       window.removeEventListener('scroll', schedule)
@@ -62,15 +66,19 @@ export function DocumentViewer({ title, pages }: { title: string; pages: readonl
   return (
     <main className="document-viewer">
       <DocumentSidebar title={title} pages={pages} active={active} />
-      <DocumentToolbar scale={scale} min={minZoom} max={maxZoom}
-        onZoom={(direction) => setManualScale(Math.min(maxZoom, Math.max(minZoom, scale + direction * 0.1)))}
-        onFit={() => { setManualScale(undefined); paper.current!.scrollLeft = 0 }}
-      />
-      <div className="document-paper" ref={paper} tabIndex={0} role="region" aria-label="A4 문서">
-        <div className="document-stack" style={{ '--document-zoom': scale } as CSSProperties}>
-          {pages.map((page, index) => <A4Page key={page.id} page={page} number={index + 1} />)}
-        </div>
-      </div>
+      {hasPages && (
+        <>
+          <DocumentToolbar scale={scale} min={minZoom} max={maxZoom}
+            onZoom={(direction) => setManualScale(Math.min(maxZoom, Math.max(minZoom, scale + direction * 0.1)))}
+            onFit={() => { setManualScale(undefined); paper.current!.scrollLeft = 0 }}
+          />
+          <div className="document-paper" ref={paper} tabIndex={0} role="region" aria-label="A4 문서">
+            <div className="document-stack" style={{ '--document-zoom': scale } as CSSProperties}>
+              {pages.map((page, index) => <A4Page key={page.id} page={page} number={index + 1} />)}
+            </div>
+          </div>
+        </>
+      )}
     </main>
   )
 }

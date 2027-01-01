@@ -1,0 +1,84 @@
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/fonts/playfair-display.ttf") format("truetype");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Sans KR";
+  src: url("/fonts/noto-sans-kr.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+.a4-page[data-variant="cover"] {
+  grid-template-rows: minmax(0, 1fr);
+  padding: 20mm;
+  background: #000;
+  color: var(--color-paper);
+  font: 400 10.5pt/1.6 "Noto Sans KR", sans-serif;
+}
+
+.document-cover {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: var(--cover-lead-height) auto 1fr;
+  min-height: 257mm;
+}
+
+.document-cover[data-cover-kind="main"] {
+  --cover-lead-height: calc(297mm * 0.55 - 20mm);
+  --cover-title-size: 92pt;
+}
+
+.document-cover[data-cover-kind="chapter"] {
+  --cover-lead-height: calc(297mm * 0.32 - 20mm);
+  --cover-title-size: 72pt;
+}
+
+.cover-lead {
+  display: flex;
+  flex-direction: column;
+}
+
+.cover-year,
+.cover-focus {
+  color: #b3b3b3;
+  font-size: 9pt;
+}
+
+.cover-year { align-self: flex-end; }
+
+.document-cover .cover-title,
+.cover-chapter-number {
+  font-family: "Playfair Display", "Noto Sans KR", Georgia, serif;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.document-cover .cover-title {
+  margin: 0;
+  font-size: var(--cover-title-size);
+  letter-spacing: -0.02em;
+  white-space: pre-line;
+}
+
+.document-cover[data-cover-kind="main"] .cover-title {
+  font-weight: 450;
+  white-space: nowrap;
+}
+
+.cover-chapter-number {
+  margin-top: auto;
+  margin-bottom: 8mm;
+  font-size: 44pt;
+}
+
+.cover-details { margin-top: 4.5mm; }
+.cover-name { font-size: 18pt; font-weight: 700; }
+.cover-role { margin-top: 2mm; font-size: 11pt; }
+
+@media print {
+  .a4-page[data-variant="cover"] { print-color-adjust: exact; }
+}
